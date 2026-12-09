@@ -1,0 +1,24 @@
+group,measure,definition,unit
+Component share,share_c0,share of the cells of the component map assigned to component c0,share (0–1)
+Component share,share_c1,share of the cells of the component map assigned to component c1,share (0–1)
+Component share,share_c2,share of the cells of the component map assigned to component c2,share (0–1)
+Component share,share_c3,share of the cells of the component map assigned to component c3,share (0–1)
+Component share,share_c4,share of the cells of the component map assigned to component c4,share (0–1)
+Component fragmentation,frag_c0,connected regions of component c0 (four-neighbour connectivity) per cell of that component,regions per cell
+Component fragmentation,frag_c1,connected regions of component c1 (four-neighbour connectivity) per cell of that component,regions per cell
+Component fragmentation,frag_c2,connected regions of component c2 (four-neighbour connectivity) per cell of that component,regions per cell
+Component fragmentation,frag_c3,connected regions of component c3 (four-neighbour connectivity) per cell of that component,regions per cell
+Component fragmentation,frag_c4,connected regions of component c4 (four-neighbour connectivity) per cell of that component,regions per cell
+Mix entropy,comp_entropy,Shannon entropy (natural logarithm) of the five component shares,nats (0–ln 5)
+Mix dominance,comp_dominance,largest of the five component shares,share (0–1)
+Boundary share,comp_fragmentation,share of neighbouring cell pairs (four-neighbourhood) assigned to different components,share (0–1)
+Pairwise adjacency,adj_c0_c1,share of neighbouring cell pairs (four-neighbourhood) joining components c0 and c1,share (0–1)
+Pairwise adjacency,adj_c0_c2,share of neighbouring cell pairs (four-neighbourhood) joining components c0 and c2,share (0–1)
+Pairwise adjacency,adj_c0_c3,share of neighbouring cell pairs (four-neighbourhood) joining components c0 and c3,share (0–1)
+Pairwise adjacency,adj_c0_c4,share of neighbouring cell pairs (four-neighbourhood) joining components c0 and c4,share (0–1)
+Pairwise adjacency,adj_c1_c2,share of neighbouring cell pairs (four-neighbourhood) joining components c1 and c2,share (0–1)
+Pairwise adjacency,adj_c1_c3,share of neighbouring cell pairs (four-neighbourhood) joining components c1 and c3,share (0–1)
+Pairwise adjacency,adj_c1_c4,share of neighbouring cell pairs (four-neighbourhood) joining components c1 and c4,share (0–1)
+Pairwise adjacency,adj_c2_c3,share of neighbouring cell pairs (four-neighbourhood) joining components c2 and c3,share (0–1)
+Pairwise adjacency,adj_c2_c4,share of neighbouring cell pairs (four-neighbourhood) joining components c2 and c4,share (0–1)
+Pairwise adjacency,adj_c3_c4,share of neighbouring cell pairs (four-neighbourhood) joining components c3 and c4,share (0–1)

@@ -45,3 +45,8 @@ One row per model.
 | `elbow`, `smallest_type` | inertia elbow and blocks in the smallest type |
 | `stability_median_ari`, `stability_q25`, `stability_q75` | partition stability over 100 refits on 80 % subsamples (quartiles for the city models) |
 | `k_repeat_share` | share of the subsamples in which the K rule repeats K (where computed) |
+
+## Extended results
+The extended results of the supplementary material (`results/supplementary_archive/`) and the
+thirteen-city type examples (`results/thirteen_cities/revision_type_examples/`) are documented
+in the `README.md` of each folder: index, conventions and every column.

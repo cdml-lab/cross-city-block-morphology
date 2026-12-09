@@ -1,0 +1,37 @@
+track,descriptor_set,group,n_measures,mean_eta2
+A,morphometric,Block geometry,5,0.2258699948533552
+A,morphometric,Density and intensity,7,0.3135942173359025
+A,morphometric,Height and volume,10,0.3600998517872419
+A,morphometric,Building size and shape,6,0.18413580998616652
+A,morphometric,Arrangement and adjacency,8,0.36914813339471875
+A,morphometric,Street interface,4,0.4068451351928753
+A,morphometric,Surrounding context,6,0.3672457649972302
+A,image,Embedding (PCA 50),50,0.054456194312375084
+A,image,Component shares,5,0.25962130143235407
+A,image,Component fragmentation,5,0.1593974826878176
+A,image,Component adjacency,10,0.25338588635419085
+A,image,Component mix,3,0.22358493883313243
+B,morphometric,Block geometry,5,0.06939606569913186
+B,morphometric,Density and intensity,7,0.20824319072154954
+B,morphometric,Height and volume,10,0.21362867553110404
+B,morphometric,Building size and shape,6,0.14478371538793525
+B,morphometric,Arrangement and adjacency,8,0.21131627146156393
+B,morphometric,Street interface,4,0.23936821565193034
+B,morphometric,Surrounding context,6,0.3399530561138633
+B,image,Embedding (PCA 50),50,0.07780665591002164
+B,image,Component shares,5,0.5925923179283653
+B,image,Component fragmentation,5,0.3867511229268693
+B,image,Component adjacency,10,0.5223900043003252
+B,image,Component mix,3,0.589007489504563
+C,morphometric,Block geometry,5,0.15865238305509982
+C,morphometric,Density and intensity,7,0.3680560331493465
+C,morphometric,Height and volume,10,0.36193471334128846
+C,morphometric,Building size and shape,6,0.2179093999926636
+C,morphometric,Arrangement and adjacency,8,0.3771406433758842
+C,morphometric,Street interface,4,0.369846431199153
+C,morphometric,Surrounding context,6,0.4384306532170135
+C,image,Embedding (PCA 50),50,0.0853827211954909
+C,image,Component shares,5,0.4562019993950339
+C,image,Component fragmentation,5,0.3091874779542257
+C,image,Component adjacency,10,0.4474293836136217
+C,image,Component mix,3,0.4729409379885546

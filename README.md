@@ -23,6 +23,21 @@ one rule for the number of types K (every type holds at least 12 blocks, K is at
 the inertia elbow, the best combined quality score wins; a K that meets only one condition
 is reported as a fallback).
 
+## Repository structure
+
+| path | content |
+|---|---|
+| `configs/` | settings of every model of the two city sets |
+| `packages/` | the three classification packages (Git submodules, v1.0.0) |
+| `scripts/check_reproduction.py` | refits every model and compares it with the published labels |
+| `results/three_cities/`, `results/thirteen_cities/` | primary results: the types of every block, every model with its selection and stability diagnostics, every type |
+| `results/supplementary_archive/` | extended results of the supplementary material (index = Supplementary Section S13) |
+| `results/thirteen_cities/revision_type_examples/` | thirteen-city type profiles by city and the units shown in Figure 10 |
+| `verification/` | reproduction reports and the implementation check of the land-use composition R² |
+| `docs/` | the dashboard (`index.html`, served by GitHub Pages) and the documentation: method, results, reproduction, data, dashboard |
+| `environment.yml`, `requirements.txt`, `requirements-lock.txt` | environments |
+| `CITATION.cff`, `LICENSE`, `VERSIONS.md` | citation, licence, versions used together |
+
 ## Dashboard
 
 All blocks of both city sets, the city models and the pooled models of the three
@@ -86,15 +101,36 @@ repository (`docs/reproduction.md`). All 54 models were reproduced exactly on 8 
 
 ## Results
 
+Primary results, reproduced by `scripts/check_reproduction.py` (`docs/results.md` documents
+every column):
+
 | file | content |
 |---|---|
 | `results/<set>/assignments.csv` | every block: city-model and pooled-model type of A, B and C |
 | `results/<set>/types.csv` | every type of every model: code, name, colour, blocks, median profile |
-| `results/<set>/models.csv` | every model: d, K, rule status, silhouette, gap above noise, stability |
-| `results/supplementary_archive/` | extended results of the supplementary material (Supplementary Section S13): model-selection diagnostics, robustness checks, external-assessment effect sizes and intervals, Tel Aviv-Yafo A2 analysis (index in its `README.md`) |
+| `results/<set>/models.csv` | every model: d, K, rule status, silhouette, gap above noise, stability, K repeatability |
 
-`docs/results.md` documents every column. Block keys are `<city>-<block_id>`, as in the
-packages' outputs.
+Block keys are `<city>-<block_id>`, as in the packages' outputs.
+
+Supplementary results: the extended results that the supplementary material cites
+(Supplementary Section S13) are aggregate statistics in `results/supplementary_archive/`;
+its `README.md` gives the index by Section S13 item, the conventions, every column, the
+selection rules of the representative blocks and the relationship to the earlier studies.
+They cover model selection, robustness, the primary external assessments (construction year
+and land-use composition), the secondary land-use measures (mixing entropy and modal use) and
+the Tel Aviv-Yafo case. Archive index (paths from the repository root):
+
+| folder | files | content |
+|---|---|---|
+| `results/supplementary_archive/model_selection/` | `dimensionality_rule_diagnostics.csv` | every candidate d and criterion of the dimensionality rule |
+| `results/supplementary_archive/robustness/` | `fusion_weight_sensitivity.csv`, `imagery_source_sensitivity.csv` | fusion-weight and imagery-source sensitivity |
+| `results/supplementary_archive/image_support/` | `spatial_support.csv` | image-window coverage by city |
+| `results/supplementary_archive/representations/` | `morphometric_descriptor_dictionary.csv`, `image_measure_dictionary.csv`, `image_component_names.csv`, `descriptor_group_mapping.csv`, `descriptor_group_eta2_pooled.csv` | the 46 descriptors and 23 image measures, the image-component names, the descriptor groups and their η² (Figure 6b) |
+| `results/supplementary_archive/type_profiles/` | `pooled_type_profiles_three_cities.csv`, `representative_blocks_three_cities.csv` | the 28 pooled type profiles and the blocks of Figures 4 and S2 |
+| `results/supplementary_archive/external_assessment/` | `matched_k_all_measures.csv`, `effect_sizes_by_scope.csv`, `paired_bootstrap_eta2_all.csv`, `landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv`, `landuse_mixing_entropy_effect_sizes.csv` | construction year and land use: matched K, city and pooled models, paired spatial bootstrap, dispersion, mixing entropy |
+| `results/supplementary_archive/tel_aviv_a2/` | `profiles.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type A2 by image type |
+| `results/thirteen_cities/revision_type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv` | thirteen-city type profiles by city and the units of Figure 10 (rules in its `README.md`) |
+| `verification/` | `landuse_permanova_check.csv` | implementation check of the land-use composition R² |
 
 ## Not included
 
@@ -140,3 +176,19 @@ modified.
   remains in the history of `main` (commit `197eab8`). The links of the README and of
   `docs/dashboard.md` also work in the anonymised copy for peer review. Models,
   classifications, results tables and the release files of v1.0.0 are unchanged.
+- 2026-12-09 — streamlined reporting and curation of the supplementary archive, following the
+  final supplementary material: analyses that the article no longer reports were removed (the
+  independent-block bootstrap rows, the paired contrasts at the adopted K, the combined-type
+  rows of the Tel Aviv-Yafo A2 analysis and the NMI columns of the imagery-source
+  sensitivity); repeated quantities were reduced to one value per model, statistic and scope;
+  all archive tables and the thirteen-city example tables follow one naming convention
+  (statistics, K and adopted, model and scope, block keys, units; the A2 block area is now in
+  ha, its earlier column held m²); the dimensionality diagnostics and the pooled type profiles
+  come from the full study outputs. New documentation tables: the descriptor and image-measure
+  dictionaries, the image-component names, the descriptor-group mapping and the values of
+  Figure 6b (`representations/`), the complete pooled type profiles and the representative
+  blocks of Figures 4 and S2 (`type_profiles/`). The PERMANOVA implementation check moved to
+  `verification/`. Values are copied digit for digit from the study outputs; no result changed
+  (details: curation record of the archive `README.md`). The previous state remains in the
+  history of `main` (commit `591017f`). Models, classifications, results tables
+  (`results/<set>/`), the dashboard and the release files of v1.0.0 are unchanged.

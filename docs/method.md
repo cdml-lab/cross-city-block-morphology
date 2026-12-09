@@ -88,6 +88,9 @@ Construction years and every other external variable play no part.
 For B of the thirteen-city set, d = 8 was run later and would pass C1–C3; it was not a
 candidate when the rule was fixed and is reported as a sensitivity result only.
 
+Every candidate with its criteria at full precision:
+`results/supplementary_archive/model_selection/dimensionality_rule_diagnostics.csv`.
+
 ## Stability
 Partition stability: 100 refits of the whole space and K-means on 80 % subsamples (seed
 42 + i), median pairwise ARI over the blocks shared by each pair. K stability: the share of

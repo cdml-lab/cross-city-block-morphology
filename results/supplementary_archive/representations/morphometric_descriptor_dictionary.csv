@@ -1,0 +1,47 @@
+group,descriptor,definition,unit,aggregation
+Unit geometry,blk_area,unit polygon area,m²,unit
+Unit geometry,blk_perimeter,unit perimeter,m,unit
+Unit geometry,blk_compactness,area ÷ area of the circumscribed circle,–,unit (momepy circular compactness)
+Unit geometry,blk_eri,equivalent rectangular index of the outline,–,unit
+Unit geometry,blk_orientation,deviation of the outline from the cardinal directions,° (0–45),unit
+Density and intensity,n_buildings,buildings in the unit,count,unit
+Density and intensity,blg_density_ha,buildings per hectare,1/ha,unit
+Density and intensity,gsi,ground space index: Σ footprint ÷ unit area,–,unit
+Density and intensity,fsi,floor space index: Σ floor area ÷ unit area,–,unit
+Density and intensity,osr,open space ratio (1 − GSI) ÷ FSI,–,unit
+Density and intensity,layers_mean,FSI ÷ GSI (footprint-weighted storeys),–,unit
+Density and intensity,bulk_density,Σ (height × floor area) ÷ unit area,m,unit
+Height and volume,height_mean,mean building height,m,building → mean
+Height and volume,height_std,standard deviation of height,m,building → std
+Height and volume,height_max,tallest building,m,building → max
+Height and volume,height_wmean,footprint-weighted mean height,m,building → weighted mean
+Height and volume,height_p90,90th percentile of height,m,building → quantile
+Height and volume,height_cv,coefficient of variation of height,–,unit
+Height and volume,slenderness_mean,mean height ÷ √footprint,–,building → mean
+Height and volume,slenderness_max,maximum height ÷ √footprint,–,building → max
+Height and volume,volume_sum,Σ footprint × height,m³,building → sum
+Height and volume,volume_density,built volume ÷ unit area,m³/m²,unit
+Building size and shape,blg_area_mean,mean footprint,m²,building → mean
+Building size and shape,blg_area_std,standard deviation of footprint,m²,building → std
+Building size and shape,elongation_mean,mean elongation of the minimum bounding rectangle,–,building → mean
+Building size and shape,eri_mean,mean equivalent rectangular index,–,building → mean
+Building size and shape,car_mean,mean footprint ÷ enclosed-tessellation cell area,–,building → mean
+Arrangement,dist_to_street_mean,mean distance to the nearest street (searched within 120 m),m,building → mean
+Arrangement,shared_walls_mean,mean shared-wall length ÷ building perimeter,–,building → mean
+Arrangement,courtyards_per_blg,enclosed courtyards per building (fuzzy contiguity 0.25 m),count,building → sum ÷ n
+Arrangement,neighbor_dist_mean,mean distance to the five nearest buildings,m,building → mean
+Arrangement,alignment_mean,mean orientation deviation from the five nearest buildings,°,building → mean
+Arrangement,street_alignment_mean,mean orientation deviation from the nearest street,°,building → mean
+Arrangement,adjacency_mean,contiguous building groups ÷ buildings in the neighbourhood,–,building → mean
+Arrangement,edge_building_share,share of buildings with centroid within 15 m of the unit boundary,–,building → share
+Arrangement,dist_to_edge_norm_mean,centroid distance to the unit edge ÷ the unit's equivalent radius,–,building → mean
+Street interface,road_border_density,street length within a 12 m ring of the boundary ÷ perimeter,–,unit
+Street interface,road_ped_share,"share of that length tagged pedestrian, footway or living street",–,unit
+Street interface,road_frontage_segs,bordering street segments per 100 m of perimeter,1/100 m,unit
+Street interface,road_seg_len_mean,mean length of a bordering segment,m,unit
+Context,ctx_gsi,mean GSI of neighbouring units,–,spatial lag
+Context,ctx_fsi,mean FSI of neighbouring units,–,spatial lag
+Context,ctx_height_mean,mean height of neighbouring units,m,spatial lag
+Context,ctx_blg_area_mean,mean footprint of neighbouring units,m²,spatial lag
+Context,ctx_shared_walls_mean,mean shared-wall ratio of neighbouring units,–,spatial lag
+Context,ctx_blg_density_ha,mean building density of neighbouring units,1/ha,spatial lag

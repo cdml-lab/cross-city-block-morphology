@@ -1,13 +1,13 @@
-Set,Track,d,K,Gap vs d = 2,Stability,Stability d = 2,K repeat,K repeat d = 2,E1 fails,E2 fails,C1,C2,C3,Candidate,Qualifies
-3 cities,A,5,8,0.053,0.866,0.884,0.850,0.310,False,False,True,True,True,True,True
-3 cities,A,8,8,0.062,0.925,0.884,0.540,0.310,False,False,True,True,True,True,True
-13 cities,A,5,12,0.053,0.910,0.807,0.980,0.530,False,False,True,True,True,True,True
-13 cities,A,8,12,0.061,0.945,0.807,0.980,0.530,False,False,True,True,True,True,True
-3 cities,B,5,10,0.053,0.923,0.841,1.000,0.770,False,False,True,True,True,True,True
-3 cities,B,8,9,0.077,0.902,0.841,0.960,0.770,True,False,True,True,True,True,False
-3 cities,C,5,8,0.067,0.709,0.938,0.460,0.570,False,False,True,False,False,True,False
-3 cities,C,8,10,0.071,0.904,0.938,0.990,0.570,False,False,True,True,True,True,True
-13 cities,B,5,12,0.051,0.952,0.893,0.510,0.900,False,False,True,True,False,True,False
-13 cities,B,8,10,0.102,0.964,0.893,1.000,0.900,False,False,True,True,True,False,False
-13 cities,C,5,14,0.070,0.956,0.725,0.820,0.410,False,False,True,True,True,True,True
-13 cities,C,8,13,0.091,0.959,0.725,0.800,0.410,False,False,True,True,True,False,False
+set,track,d,K,gap_vs_d2,stability_median_ari,stability_median_ari_d2,k_repeat_share,k_repeat_share_d2,missing_height_v,missing_height_v_d2,e1_excluded,e2_excluded,c1_met,c2_met,c3_met,pre_registered,qualifies,adopted
+three_cities,A,5,8,0.05322502167513019,0.8663136218457829,0.8844784322639407,0.85,0.31,0.224402760219078,0.1863474915055888,False,False,True,True,True,True,True,True
+three_cities,A,8,8,0.0620364513554253,0.9249943973297292,0.8844784322639407,0.54,0.31,0.2342407754835578,0.1863474915055888,False,False,True,True,True,True,True,False
+three_cities,B,5,10,0.0534752336406594,0.922801187427291,0.8413917233897118,1.0,0.77,0.1982795941651549,0.1330750057137902,False,False,True,True,True,True,True,True
+three_cities,B,8,9,0.07714599131426529,0.90165830978118,0.8413917233897118,0.96,0.77,0.2531185220003967,0.1330750057137902,True,False,True,True,True,True,False,False
+three_cities,C,5,8,0.06702260198746901,0.7091263291755494,0.9378605058631037,0.46,0.57,0.2175245307671462,0.1985630432392967,False,False,True,False,False,True,False,False
+three_cities,C,8,10,0.07135568570133291,0.9035451930969256,0.9378605058631037,0.99,0.57,0.2307233701386519,0.1985630432392967,False,False,True,True,True,True,True,True
+thirteen_cities,A,5,12,0.0530452408274826,0.909978162487322,0.8072851500879319,0.98,0.53,0.2222458003845658,0.1663793367628876,False,False,True,True,True,True,True,True
+thirteen_cities,A,8,12,0.06055636531590489,0.9452746153937706,0.8072851500879319,0.98,0.53,0.2075063722451317,0.1663793367628876,False,False,True,True,True,True,True,False
+thirteen_cities,B,5,12,0.0507071589002937,0.95159148578254,0.8928565621799327,0.51,0.9,0.0936161001426434,0.0907823841110702,False,False,True,True,False,True,False,False
+thirteen_cities,B,8,10,0.1015241509103905,0.96431289053584,0.8928565621799327,1.0,0.9,0.0816546962580973,0.0907823841110702,False,False,True,True,True,False,False,False
+thirteen_cities,C,5,14,0.069714162692635,0.9563068276792864,0.7248350143846896,0.82,0.41,0.1679041134748151,0.1698431223118612,False,False,True,True,True,True,True,True
+thirteen_cities,C,8,13,0.0909366203212831,0.9586341422729086,0.7248350143846896,0.8,0.41,0.2153802187321368,0.1698431223118612,False,False,True,True,True,False,False,False

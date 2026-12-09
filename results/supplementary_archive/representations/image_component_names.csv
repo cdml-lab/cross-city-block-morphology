@@ -1,0 +1,81 @@
+set,city,component,name
+three_cities,TLV,c0,open ground 1
+three_cities,TLV,c1,roads/paving
+three_cities,TLV,c2,open ground 2
+three_cities,TLV,c3,vegetation
+three_cities,TLV,c4,buildings
+three_cities,MAN,c0,open ground 1
+three_cities,MAN,c1,roads/paving
+three_cities,MAN,c2,vegetation
+three_cities,MAN,c3,open ground 2
+three_cities,MAN,c4,buildings
+three_cities,AMS,c0,open ground 1
+three_cities,AMS,c1,roads/paving
+three_cities,AMS,c2,vegetation
+three_cities,AMS,c3,open ground 2
+three_cities,AMS,c4,buildings
+thirteen_cities,TLV,c0,open ground 1
+thirteen_cities,TLV,c1,roads/paving
+thirteen_cities,TLV,c2,open ground 2
+thirteen_cities,TLV,c3,vegetation
+thirteen_cities,TLV,c4,buildings
+thirteen_cities,MAN,c0,open ground 1
+thirteen_cities,MAN,c1,roads/paving
+thirteen_cities,MAN,c2,vegetation
+thirteen_cities,MAN,c3,open ground 2
+thirteen_cities,MAN,c4,buildings
+thirteen_cities,AMS,c0,open ground 1
+thirteen_cities,AMS,c1,roads/paving
+thirteen_cities,AMS,c2,vegetation
+thirteen_cities,AMS,c3,open ground 2
+thirteen_cities,AMS,c4,buildings
+thirteen_cities,MTL,c0,open ground 1
+thirteen_cities,MTL,c1,roads/paving
+thirteen_cities,MTL,c2,open ground 2
+thirteen_cities,MTL,c3,vegetation
+thirteen_cities,MTL,c4,buildings
+thirteen_cities,BCN,c0,open ground 1
+thirteen_cities,BCN,c1,roads/paving
+thirteen_cities,BCN,c2,open ground 2
+thirteen_cities,BCN,c3,vegetation
+thirteen_cities,BCN,c4,buildings
+thirteen_cities,RIO,c0,open ground 1
+thirteen_cities,RIO,c1,roads/paving
+thirteen_cities,RIO,c2,open ground 2
+thirteen_cities,RIO,c3,vegetation
+thirteen_cities,RIO,c4,buildings
+thirteen_cities,SAO,c0,open ground 1
+thirteen_cities,SAO,c1,roads/paving
+thirteen_cities,SAO,c2,open ground 2
+thirteen_cities,SAO,c3,vegetation
+thirteen_cities,SAO,c4,buildings
+thirteen_cities,NBO,c0,open ground 1
+thirteen_cities,NBO,c1,roads/paving
+thirteen_cities,NBO,c2,open ground 2
+thirteen_cities,NBO,c3,vegetation
+thirteen_cities,NBO,c4,buildings
+thirteen_cities,CAI,c0,open ground 1
+thirteen_cities,CAI,c1,roads/paving
+thirteen_cities,CAI,c2,open ground 2
+thirteen_cities,CAI,c3,vegetation
+thirteen_cities,CAI,c4,buildings
+thirteen_cities,LOS,c0,buildings
+thirteen_cities,LOS,c1,roads/paving
+thirteen_cities,LOS,c2,vegetation
+thirteen_cities,LOS,c3,open ground 1
+thirteen_cities,LOS,c4,open ground 2
+thirteen_cities,BOM,c0,open ground 1
+thirteen_cities,BOM,c1,roads/paving
+thirteen_cities,BOM,c2,open ground 2
+thirteen_cities,BOM,c3,vegetation
+thirteen_cities,BOM,c4,buildings
+thirteen_cities,TYO,c0,open ground 1
+thirteen_cities,TYO,c1,roads/paving
+thirteen_cities,TYO,c2,open ground 2
+thirteen_cities,TYO,c3,vegetation
+thirteen_cities,TYO,c4,buildings
+thirteen_cities,SYD,c0,open ground 1
+thirteen_cities,SYD,c1,roads/paving
+thirteen_cities,SYD,c2,open ground 2
+thirteen_cities,SYD,c3,vegetation
+thirteen_cities,SYD,c4,buildings
