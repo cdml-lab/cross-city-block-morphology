@@ -275,15 +275,15 @@ C,pooled,12,U2,Compact fine-grain mid-rise perimeter blocks,#e883a7,3128,0.833,0
 C,pooled,3,U3,Compact fine-grain low-rise blocks,#99e6d4,2344,1.096,0.451,0.84,6.1,115.2,41.0
 C,pooled,6,U4,Small compact fine-grain low-rise blocks,#9fc2a1,6727,0.279,0.419,1.115,8.9,78.7,14.0
 C,pooled,7,U5,Small medium-grain mid-rise blocks,#60ac9b,2507,0.405,0.326,1.076,11.2,384.5,3.0
-C,pooled,11,U6,Small fine-grain mid-rise blocks,#7fd1c7,4271,0.269,0.329,1.571,15.5,192.2,4.0
+C,pooled,11,U6,Small fine-grain mid-rise blocks,#51cec7,4271,0.269,0.329,1.571,15.5,192.2,4.0
 C,pooled,2,U7,Compact fine-grain mid-rise blocks,#bed3aa,3361,0.873,0.421,2.058,16.1,121.2,24.0
 C,pooled,9,U8,Fine-grain mid-rise blocks,#36a875,2401,0.765,0.359,2.445,23.2,311.1,8.0
 C,pooled,13,U9,Small compact large-footprint mid-rise blocks,#c8b8ef,2766,0.46,0.468,2.958,19.4,1188.0,1.0
 C,pooled,5,U10,Compact large-footprint towers,#3d5fc4,1366,0.816,0.696,11.469,60.0,1107.3,5.0
 C,pooled,10,U11,Small open fine-grain low-rise blocks,#f9df9a,2231,0.295,0.232,0.435,6.0,91.4,6.0
 C,pooled,0,U12,Open fine-grain low-rise blocks,#f4c95d,2899,0.752,0.19,0.522,8.8,170.2,7.0
-C,pooled,8,U13,Low-rise superblocks,#e1bf80,2213,2.797,0.258,0.771,9.9,249.0,23.0
-C,pooled,4,U14,Open fine-grain mid-rise blocks,#e8af4f,2566,1.494,0.22,1.557,23.2,199.0,13.0
+C,pooled,8,U13,Low-rise superblocks,#d8ba79,2213,2.797,0.258,0.771,9.9,249.0,23.0
+C,pooled,4,U14,Open fine-grain mid-rise blocks,#eaa52b,2566,1.494,0.22,1.557,23.2,199.0,13.0
 C,TLV,0,C0,Compact towers,#5a7fe0,151,0.615,0.443,4.393,42.1,429.8,5.0
 C,TLV,1,C1,Small compact fine-grain mid-rise blocks,#9fd36a,162,0.29,0.506,2.481,19.1,263.3,5.0
 C,TLV,2,C2,Small compact coarse-grain mid-rise blocks,#c9e6a3,144,0.315,0.533,2.223,16.4,928.1,2.0

@@ -55,12 +55,12 @@ thirteen_cities,C,12,2,U2,Compact fine-grain mid-rise perimeter blocks,#e883a7,1
 thirteen_cities,C,3,3,U3,Compact fine-grain low-rise blocks,#99e6d4,2 fine/medium-grain,U3,#d389d6
 thirteen_cities,C,6,4,U4,Small compact fine-grain low-rise blocks,#9fc2a1,2 fine/medium-grain,U6,#a58ee0
 thirteen_cities,C,7,5,U5,Small medium-grain mid-rise blocks,#60ac9b,2 fine/medium-grain,U7,#e27aa8
-thirteen_cities,C,11,6,U6,Small fine-grain mid-rise blocks,#7fd1c7,2 fine/medium-grain,U11,#7fd1c7
+thirteen_cities,C,11,6,U6,Small fine-grain mid-rise blocks,#51cec7,2 fine/medium-grain,U11,#7fd1c7
 thirteen_cities,C,2,7,U7,Compact fine-grain mid-rise blocks,#bed3aa,2 fine/medium-grain,U2,#f4c95d
 thirteen_cities,C,9,8,U8,Fine-grain mid-rise blocks,#36a875,2 fine/medium-grain,U9,#36a875
 thirteen_cities,C,13,9,U9,Small compact large-footprint mid-rise blocks,#c8b8ef,3 large-footprint/high-rise,U13,#c49a7e
 thirteen_cities,C,5,10,U10,Compact large-footprint towers,#3d5fc4,3 large-footprint/high-rise,U5,#3d5fc4
 thirteen_cities,C,10,11,U11,Small open fine-grain low-rise blocks,#f9df9a,4 open/superblock,U10,#f39c5a
 thirteen_cities,C,0,12,U12,Open fine-grain low-rise blocks,#f4c95d,4 open/superblock,U0,#4fb6d9
-thirteen_cities,C,8,13,U13,Low-rise superblocks,#e1bf80,4 open/superblock,U8,#c9cfd8
-thirteen_cities,C,4,14,U14,Open fine-grain mid-rise blocks,#e8af4f,4 open/superblock,U4,#9fd36a
+thirteen_cities,C,8,13,U13,Low-rise superblocks,#d8ba79,4 open/superblock,U8,#c9cfd8
+thirteen_cities,C,4,14,U14,Open fine-grain mid-rise blocks,#eaa52b,4 open/superblock,U4,#9fd36a
