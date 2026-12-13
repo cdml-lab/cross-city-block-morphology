@@ -1,0 +1,66 @@
+set,representation,cluster_id,type_number,type_code,name,colour,ordering_group,previous_code,previous_colour
+three_cities,A,4,1,A1,Fine-grain mid-rise perimeter blocks,#f6a76f,1 perimeter,A4,#f6a76f
+three_cities,A,1,2,A2,Compact fine-grain mid-rise perimeter blocks,#f2797a,1 perimeter,A1,#f2797a
+three_cities,A,2,3,A3,Medium-grain mid-rise blocks,#8fdab4,2 fine/medium-grain,A2,#58c391
+three_cities,A,6,4,A4,Compact large-footprint mid-rise blocks,#a58ee0,3 large-footprint/high-rise,A6,#a58ee0
+three_cities,A,7,5,A5,Small coarse-grain towers,#c8b8ef,3 large-footprint/high-rise,A7,#93adf0
+three_cities,A,3,6,A6,Compact coarse-grain towers,#5a7fe0,3 large-footprint/high-rise,A3,#5a7fe0
+three_cities,A,0,7,A7,Small open fine-grain mid-rise blocks,#f9df9a,4 open/superblock,A0,#9fd36a
+three_cities,A,5,8,A8,Open medium-grain mid-rise superblocks,#f4c95d,4 open/superblock,A5,#f4c95d
+three_cities,B,1,1,B1,Large compact fine-grain mid-rise perimeter blocks,#f2797a,1 perimeter,B1,#f2797a
+three_cities,B,9,2,B2,Compact fine-grain mid-rise perimeter blocks,#f6a76f,1 perimeter,B9,#e27aa8
+three_cities,B,4,3,B3,Fine-grain mid-rise blocks with partly attached buildings,#5ea664,2 fine/medium-grain,B4,#f6a76f
+three_cities,B,6,4,B4,Compact medium-grain mid-rise blocks,#66c3a4,2 fine/medium-grain,B6,#f39c5a
+three_cities,B,7,5,B5,Fine-grain mid-rise blocks with freestanding buildings,#8fdab4,2 fine/medium-grain,B7,#8fdab4
+three_cities,B,2,6,B6,Small compact fine-grain mid-rise blocks,#72a89b,2 fine/medium-grain,B2,#9fd36a
+three_cities,B,8,7,B7,Coarse-grain high-rise blocks,#4fb6d9,3 large-footprint/high-rise,B8,#4fb6d9
+three_cities,B,3,8,B8,Compact large-footprint towers,#5a7fe0,3 large-footprint/high-rise,B3,#5a7fe0
+three_cities,B,0,9,B9,Open fine-grain low-rise blocks,#f9df9a,4 open/superblock,B0,#d389d6
+three_cities,B,5,10,B10,Open medium-grain mid-rise blocks,#f4c95d,4 open/superblock,B5,#58c391
+three_cities,C,1,1,C1,Fine-grain mid-rise perimeter blocks,#f2797a,1 perimeter,C1,#f2797a
+three_cities,C,2,2,C2,Compact fine-grain mid-rise perimeter blocks,#f6a76f,1 perimeter,C2,#f6a76f
+three_cities,C,7,3,C3,Large compact fine-grain mid-rise perimeter blocks,#e27aa8,1 perimeter,C7,#e27aa8
+three_cities,C,6,4,C4,Fine-grain mid-rise blocks,#8fdab4,2 fine/medium-grain,C6,#58c391
+three_cities,C,5,5,C5,Small compact medium-grain mid-rise blocks,#5ea664,2 fine/medium-grain,C5,#9fd36a
+three_cities,C,9,6,C6,Compact large-footprint mid-rise blocks,#a58ee0,3 large-footprint/high-rise,C9,#a58ee0
+three_cities,C,8,7,C7,Small coarse-grain high-rise blocks,#c8b8ef,3 large-footprint/high-rise,C8,#4fb6d9
+three_cities,C,3,8,C8,Compact large-footprint towers,#5a7fe0,3 large-footprint/high-rise,C3,#5a7fe0
+three_cities,C,0,9,C9,Open fine-grain low-rise blocks,#f9df9a,4 open/superblock,C0,#d389d6
+three_cities,C,4,10,C10,Medium-grain mid-rise superblocks,#f4c95d,4 open/superblock,C4,#f4c95d
+thirteen_cities,A,6,1,A1,Compact fine-grain mid-rise perimeter blocks with partly attached buildings,#e47b79,1 perimeter,A6,#f4c95d
+thirteen_cities,A,11,2,A2,Compact fine-grain mid-rise perimeter blocks with partly attached buildings (2),#e27aa8,1 perimeter,A11,#e27aa8
+thirteen_cities,A,2,3,A3,Fine-grain low-rise blocks,#a4e5c4,2 fine/medium-grain,A2,#e9bdeb
+thirteen_cities,A,10,4,A4,Compact fine-grain low-rise blocks,#a7c28c,2 fine/medium-grain,A10,#f6a76f
+thirteen_cities,A,0,5,A5,Small compact fine-grain low-rise blocks,#36a875,2 fine/medium-grain,A0,#d389d6
+thirteen_cities,A,7,6,A6,Compact fine-grain mid-rise blocks,#7fd1c7,2 fine/medium-grain,A7,#f39c5a
+thirteen_cities,A,4,7,A7,Small compact large-footprint mid-rise blocks,#a58ee0,3 large-footprint/high-rise,A4,#a58ee0
+thirteen_cities,A,8,8,A8,Fine-grain high-rise blocks,#5a7fe0,3 large-footprint/high-rise,A8,#4fb6d9
+thirteen_cities,A,5,9,A9,Compact large-footprint towers,#3d5fc4,3 large-footprint/high-rise,A5,#f2797a
+thirteen_cities,A,3,10,A10,Small open fine-grain low-rise blocks,#f9df9a,4 open/superblock,A3,#5a7fe0
+thirteen_cities,A,9,11,A11,Small open fine-grain mid-rise blocks,#f4c95d,4 open/superblock,A9,#9fd36a
+thirteen_cities,A,1,12,A12,Open fine-grain mid-rise blocks,#e8af4f,4 open/superblock,A1,#58c391
+thirteen_cities,B,1,1,B1,Fine-grain mid-rise blocks,#99e6d4,2 fine/medium-grain,B1,#58c391
+thirteen_cities,B,7,2,B2,Compact fine-grain mid-rise blocks,#7bb67f,2 fine/medium-grain,B7,#f8c495
+thirteen_cities,B,0,3,B3,Small fine-grain low-rise blocks,#aecba5,2 fine/medium-grain,B0,#d389d6
+thirteen_cities,B,5,4,B4,Small compact fine-grain low-rise blocks,#a2c580,2 fine/medium-grain,B5,#e9bdeb
+thirteen_cities,B,10,5,B5,Fine-grain mid-rise blocks with freestanding buildings (2),#84bbae,2 fine/medium-grain,B10,#bfead3
+thirteen_cities,B,2,6,B6,Small fine-grain mid-rise blocks,#b5d892,2 fine/medium-grain,B2,#9fd36a
+thirteen_cities,B,6,7,B7,Fine-grain mid-rise blocks with freestanding buildings,#36a875,2 fine/medium-grain,B6,#36a875
+thirteen_cities,B,9,8,B8,Small compact fine-grain mid-rise blocks,#c9e6a3,2 fine/medium-grain,B9,#c9e6a3
+thirteen_cities,B,3,9,B9,Compact fine-grain mid-rise blocks with freestanding buildings,#72a89b,2 fine/medium-grain,B3,#f39c5a
+thirteen_cities,B,8,10,B10,Compact fine-grain mid-rise blocks with freestanding buildings (2),#7fd1c7,2 fine/medium-grain,B8,#5a7fe0
+thirteen_cities,B,4,11,B11,Open fine-grain mid-rise blocks,#f4c95d,4 open/superblock,B4,#8fdab4
+thirteen_cities,C,1,1,U1,Large compact fine-grain mid-rise perimeter blocks,#f2797a,1 perimeter,U1,#f2797a
+thirteen_cities,C,12,2,U2,Compact fine-grain mid-rise perimeter blocks,#e883a7,1 perimeter,U12,#8fb0ec
+thirteen_cities,C,3,3,U3,Compact fine-grain low-rise blocks,#99e6d4,2 fine/medium-grain,U3,#d389d6
+thirteen_cities,C,6,4,U4,Small compact fine-grain low-rise blocks,#9fc2a1,2 fine/medium-grain,U6,#a58ee0
+thirteen_cities,C,7,5,U5,Small medium-grain mid-rise blocks,#60ac9b,2 fine/medium-grain,U7,#e27aa8
+thirteen_cities,C,11,6,U6,Small fine-grain mid-rise blocks,#7fd1c7,2 fine/medium-grain,U11,#7fd1c7
+thirteen_cities,C,2,7,U7,Compact fine-grain mid-rise blocks,#bed3aa,2 fine/medium-grain,U2,#f4c95d
+thirteen_cities,C,9,8,U8,Fine-grain mid-rise blocks,#36a875,2 fine/medium-grain,U9,#36a875
+thirteen_cities,C,13,9,U9,Small compact large-footprint mid-rise blocks,#c8b8ef,3 large-footprint/high-rise,U13,#c49a7e
+thirteen_cities,C,5,10,U10,Compact large-footprint towers,#3d5fc4,3 large-footprint/high-rise,U5,#3d5fc4
+thirteen_cities,C,10,11,U11,Small open fine-grain low-rise blocks,#f9df9a,4 open/superblock,U10,#f39c5a
+thirteen_cities,C,0,12,U12,Open fine-grain low-rise blocks,#f4c95d,4 open/superblock,U0,#4fb6d9
+thirteen_cities,C,8,13,U13,Low-rise superblocks,#e1bf80,4 open/superblock,U8,#c9cfd8
+thirteen_cities,C,4,14,U14,Open fine-grain mid-rise blocks,#e8af4f,4 open/superblock,U4,#9fd36a

@@ -22,5 +22,8 @@ Requirements:
   with `DecompressionStream`).
 - One file, 41 MB. Each city is stored compressed and unpacked when it is first shown.
 
-Every block label in the page equals `results/<set>/assignments.csv`. Not included:
+In the pooled scopes, types carry the codes of the article ("C4 · Fine-grain mid-rise blocks"; thirteen-city
+combined U1–U14) with legends in type order and the article's colours (`results/type_numbering.csv`); the
+per-city scope shows each city's own model. Every block label in the page equals
+`results/<set>/assignments.csv` (computational ids). Not included:
 construction years and building-level detector classes.

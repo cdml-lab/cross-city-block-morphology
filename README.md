@@ -30,8 +30,10 @@ is reported as a fallback).
 | `configs/` | settings of every model of the two city sets |
 | `packages/` | the three classification packages (Git submodules, v1.0.0) |
 | `scripts/check_reproduction.py` | refits every model and compares it with the published labels |
+| `scripts/check_type_numbering.py` | checks the type numbering table against the types tables |
 | `results/three_cities/`, `results/thirteen_cities/` | primary results: the types of every block, every model with its selection and stability diagnostics, every type |
-| `results/supplementary_archive/` | extended results of the supplementary material (index = Supplementary Section S13) |
+| `results/type_numbering.csv` | the publication numbering of the pooled types: computational cluster id → number, code, name, colour, ordering group |
+| `results/supplementary_archive/` | extended results of the supplementary material (Supplementary Section S9) |
 | `results/thirteen_cities/revision_type_examples/` | thirteen-city type profiles by city and the units shown in Figure 10 |
 | `verification/` | reproduction reports and the implementation check of the land-use composition R² |
 | `docs/` | the dashboard (`index.html`, served by GitHub Pages) and the documentation: method, results, reproduction, data, dashboard |
@@ -108,13 +110,23 @@ every column):
 |---|---|
 | `results/<set>/assignments.csv` | every block: city-model and pooled-model type of A, B and C |
 | `results/<set>/types.csv` | every type of every model: code, name, colour, blocks, median profile |
+| `results/type_numbering.csv` | the pooled types of both sets: computational cluster id, publication number and code, name, colour, ordering group |
 | `results/<set>/models.csv` | every model: d, K, rule status, silhouette, gap above noise, stability, K repeatability |
 
 Block keys are `<city>-<block_id>`, as in the packages' outputs.
 
+Type identifiers: `assignments.csv` and the `type` column of `types.csv` hold the computational cluster ids
+(0-based) that the packages return. The article numbers the pooled types of each classification from 1 in a
+morphological sequence (perimeter blocks; fine- and medium-grain blocks; large-footprint and high-rise blocks;
+open blocks and superblocks) and writes them A1–A8, B1–B10 and C1–C10 in the three-city set and U1–U14 for the
+thirteen-city combined types (thirteen-city A1–A12 and B1–B11 in this repository and the dashboard).
+`results/type_numbering.csv` maps every computational id to its number, code, name and colour; the `code` and
+`colour` of the pooled rows of `types.csv` are taken from it. City models keep their own ids (`code` =
+`<track><type>`).
+
 Supplementary results: the extended results that the supplementary material cites
-(Supplementary Section S13) are aggregate statistics in `results/supplementary_archive/`;
-its `README.md` gives the index by Section S13 item, the conventions, every column, the
+(Supplementary Section S9) are aggregate statistics in `results/supplementary_archive/`;
+its `README.md` gives the index, the conventions, every column, the
 selection rules of the representative blocks and the relationship to the earlier studies.
 They cover model selection, robustness, the primary external assessments (construction year
 and land-use composition), the secondary land-use measures (mixing entropy and modal use) and
@@ -128,7 +140,7 @@ the Tel Aviv-Yafo case. Archive index (paths from the repository root):
 | `results/supplementary_archive/representations/` | `morphometric_descriptor_dictionary.csv`, `image_measure_dictionary.csv`, `image_component_names.csv`, `descriptor_group_mapping.csv`, `descriptor_group_eta2_pooled.csv` | the 46 descriptors and 23 image measures, the image-component names, the descriptor groups and their η² (Figure 6b) |
 | `results/supplementary_archive/type_profiles/` | `pooled_type_profiles_three_cities.csv`, `representative_blocks_three_cities.csv` | the 28 pooled type profiles and the blocks of Figures 4 and S2 |
 | `results/supplementary_archive/external_assessment/` | `matched_k_all_measures.csv`, `effect_sizes_by_scope.csv`, `paired_bootstrap_eta2_all.csv`, `landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv`, `landuse_mixing_entropy_effect_sizes.csv` | construction year and land use: matched K, city and pooled models, paired spatial bootstrap, dispersion, mixing entropy |
-| `results/supplementary_archive/tel_aviv_a2/` | `profiles.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type A2 by image type |
+| `results/supplementary_archive/tel_aviv_dominant_morphometric_type/` | `profiles.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type (A3) by image type |
 | `results/thirteen_cities/revision_type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv` | thirteen-city type profiles by city and the units of Figure 10 (rules in its `README.md`) |
 | `verification/` | `landuse_permanova_check.csv` | implementation check of the land-use composition R² |
 
@@ -158,6 +170,22 @@ Release v1.0.0 is the archived state of 8 November 2026 and is unchanged. Later 
 `main` are documented here; models, classifications and results tables of v1.0.0 are not
 modified.
 
+- 2026-12-13 — morphological type numbering, following the revised article: the pooled types of
+  each classification are numbered from 1 in a morphological sequence (perimeter blocks;
+  fine- and medium-grain blocks; large-footprint and high-rise blocks; open blocks and
+  superblocks) and coloured by these groups. New `results/type_numbering.csv` maps the
+  computational cluster ids to the publication numbers, codes, names and colours. In
+  `results/<set>/types.csv` the `code` and `colour` of the pooled rows follow the table and the
+  pooled rows are in type order (thirteen-city combined: U1–U14, previously C0–C13 here and
+  U0–U13 in the article); every other value, `assignments.csv` and `models.csv` are unchanged.
+  Archive: publication codes and type order in `type_profiles/`, added `type_code` and `B_code`
+  columns, and the former `tel_aviv_a2/` is `tel_aviv_dominant_morphometric_type/` with
+  numbering-independent column names (A2 was the computational id 2, now A3); no archived
+  value changed. Dashboard: in the pooled scopes, labels "code · name", legends in type order
+  and the colours of the article; block labels unchanged. `scripts/check_type_numbering.py`
+  checks the table. The supplement cross-references of the README files follow the final
+  supplementary material (index in Section S9). Earlier entries below use the codes of their
+  time. Models, classifications and the release files of v1.0.0 are unchanged.
 - 2026-11-25 — manuscript revision: article title and terminology (Track C is called
   *combined*; the package name `urban-block-morphology-united` is kept so that links stay
   valid); documentation of the spatial support of the image representation
