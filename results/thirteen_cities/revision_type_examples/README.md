@@ -16,7 +16,7 @@ street enclosures, building patches or analytical partitions (`origin`). Block k
   `city_specific` (true for a city-concentrated type: >= 50 % of the normalised mass in one city; the column keeps
   its original name), `top_city`, `top_mass`, `units`, and the range of city medians relative to the range of type
   medians.
-- `examples.csv` - the units shown in Figure 9 (`role`, `type`, `type_code`, `city`, `block_key`, `block_id`,
+- `examples.csv` - the units shown in Figure 10 (`role`, `type`, `type_code`, `city`, `block_key`, `block_id`,
   `origin`) with their own values (columns as above) and image-component shares `share_c0`-`share_c4` (component
   names by city: `results/supplementary_archive/representations/image_component_names.csv`), in the order of the
   figure. Chosen by fixed rules (no unit replaced by hand):
