@@ -47,7 +47,7 @@ One row per pooled type of both sets (65 rows): the publication numbering of the
 | `name` | name, as in `types.csv` |
 | `colour` | colour in the article and the dashboard |
 | `ordering_group` | 1 perimeter blocks, 2 fine- and medium-grain blocks, 3 large-footprint and high-rise blocks, 4 open blocks and superblocks |
-| `previous_code`, `previous_colour` | code and colour before the numbering revision of 13 December 2026 (thirteen-city combined: the article's U0–U13) |
+| `previous_code`, `previous_colour` | code and colour in the first submission of the article (thirteen-city combined U0–U13), for comparison with it |
 
 Within a classification, types are ordered by group (thresholds of the naming vocabulary: perimeter, street-edge
 share ≥ 0.65 and shared-wall ratio ≥ 0.30; open, GSI ≤ 0.25 or unit area > 2.5 ha; large-footprint and

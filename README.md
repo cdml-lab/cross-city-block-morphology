@@ -5,9 +5,11 @@ Comparison of Morphometric and Self-Supervised Representations* (under review). 
 refits every model of the article with the pinned packages and compares it block by
 block with the published labels, the results tables, and the interactive dashboard.
 
-Everything of the article is in this repository. The code of the three classifications is
-included as Git submodules in `packages/`, pinned at v1.0.0; each package has its own
-documentation, tests and verification.
+The computational materials of the article are in this repository. The code of the three
+classifications is included as Git submodules in `packages/`, pinned at v1.0.0; each package has
+its own documentation, tests and verification. The numbers behind the article's figures and tables
+are in `results/`; the figure-drawing and manuscript-production scripts are not part of the
+repository.
 
 | classification | package (v1.0.0), in `packages/` | what it does |
 |---|---|---|
@@ -140,7 +142,7 @@ the Tel Aviv-Yafo case. Archive index (paths from the repository root):
 | `results/supplementary_archive/representations/` | `morphometric_descriptor_dictionary.csv`, `image_measure_dictionary.csv`, `image_component_names.csv`, `descriptor_group_mapping.csv`, `descriptor_group_eta2_pooled.csv` | the 46 descriptors and 23 image measures, the image-component names, the descriptor groups and their η² (Figure 6) |
 | `results/supplementary_archive/type_profiles/` | `pooled_type_profiles_three_cities.csv`, `representative_blocks_three_cities.csv`, `city_normalised_composition_three_cities.csv` | the 28 pooled type profiles, the blocks of Figures 4 and S2, and the city-normalised composition of the pooled types (Section 4.4) |
 | `results/supplementary_archive/external_assessment/` | `matched_k_all_measures.csv`, `effect_sizes_by_scope.csv`, `paired_bootstrap_eta2_all.csv`, `landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv`, `landuse_mixing_entropy_effect_sizes.csv` | construction year and land use: matched K, city and pooled models, paired spatial bootstrap, dispersion, mixing entropy |
-| `results/supplementary_archive/tel_aviv_dominant_morphometric_type/` | `profiles.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type (A3) by image type |
+| `results/supplementary_archive/tel_aviv_dominant_morphometric_type/` | `profiles.csv`, `subgroup_distributions.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type (A3) by image type: the numbers of Figure 8, and the exploratory comparison with coordinate groups (Supplementary Section S7) |
 | `results/thirteen_cities/revision_type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv` | thirteen-city type profiles by city and the units of Figure 10 (rules in its `README.md`) |
 | `verification/` | `landuse_permanova_check.csv` | implementation check of the land-use composition R² |
 
@@ -164,73 +166,23 @@ OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) and Overture Maps data, 
 building heights from 3D-GloBFP and Open Buildings 2.5D (CC BY 4.0) and municipal open
 data (`docs/data.md`). Please cite with `CITATION.cff`.
 
-## Revision record
+## Changes since release v1.0.0
 
-Release v1.0.0 is the archived state of 8 November 2026 and is unchanged. Later changes on
-`main` are documented here; models, classifications and results tables of v1.0.0 are not
-modified.
+Release v1.0.0 (8 November 2026) is the archived state and is unchanged. The current `main` keeps its models,
+configurations, assignments and model diagnostics, and adds the documentation and reporting files of the revised
+article:
 
-- 2026-12-14 — Section 4.4 revision of the article: the thirteen-city examples (now Figure 10)
-  follow new rules: one row per morphological family (the family's type present in most cities:
-  U1, U7, U9, U13) plus the high-rise type U10, up to four cities each (one per continent,
-  completed by normalised mass), and in each city the unit nearest the type's median profile in
-  that city (`results/thirteen_cities/revision_type_examples/`, rules in its `README.md`; the 13
-  units of the earlier rules remain in the history). The reference-sample composition figure
-  (Figure 8 of the submitted article) is no longer in the article; its values are archived as
-  `results/supplementary_archive/type_profiles/city_normalised_composition_three_cities.csv`.
-  Types concentrated in one city are called city-concentrated (the column `city_specific` of
-  `type_summary.csv` keeps its name). Figure 6 of the submitted article was split: the
-  descriptor-group η² values are Figure 6 and the Tel Aviv-Yafo A3 case is Figure 8; the
-  thirteen-city figures are Figures 9 and 10. Dashboard: the per-city scope is marked as
-  supplementary to the pooled classifications. Models, classifications, assignments, type
-  codes, names and colours are unchanged.
-- 2026-12-13 — morphological type numbering, following the revised article: the pooled types of
-  each classification are numbered from 1 in a morphological sequence (perimeter blocks;
-  fine- and medium-grain blocks; large-footprint and high-rise blocks; open blocks and
-  superblocks) and coloured by these groups. New `results/type_numbering.csv` maps the
-  computational cluster ids to the publication numbers, codes, names and colours. In
-  `results/<set>/types.csv` the `code` and `colour` of the pooled rows follow the table and the
-  pooled rows are in type order (thirteen-city combined: U1–U14, previously C0–C13 here and
-  U0–U13 in the article); every other value, `assignments.csv` and `models.csv` are unchanged.
-  Archive: publication codes and type order in `type_profiles/`, added `type_code` and `B_code`
-  columns, and the former `tel_aviv_a2/` is `tel_aviv_dominant_morphometric_type/` with
-  numbering-independent column names (A2 was the computational id 2, now A3); no archived
-  value changed. Dashboard: in the pooled scopes, labels "code · name", legends in type order
-  and the colours of the article; block labels unchanged. `scripts/check_type_numbering.py`
-  checks the table. The supplement cross-references of the README files follow the final
-  supplementary material (index in Section S9). Earlier entries below use the codes of their
-  time. Models, classifications and the release files of v1.0.0 are unchanged.
-- 2026-11-25 — manuscript revision: article title and terminology (Track C is called
-  *combined*; the package name `urban-block-morphology-united` is kept so that links stay
-  valid); documentation of the spatial support of the image representation
-  (`docs/method.md`); morphological examples of the thirteen-city types
-  (`results/thirteen_cities/revision_type_examples/`). External reference layers
-  (construction year, land use) remain outside the repository.
-- 2026-11-25 (second round) — the supplementary material was consolidated; its extended
-  tables and diagnostics are archived in `results/supplementary_archive/` and cited there by
-  file (Supplementary Section S13). The proposed name of thirteen-city type U8 (`results/thirteen_cities/types.csv`,
-  C8 of the pooled model) changed from *Fine-grain low-rise superblocks* to *Low-rise superblocks*,
-  because the footprints of its cities range from fine to large grain; its identifier, members
-  and profile are unchanged. Dashboard: title and labels follow the article (*combined*, *image*).
-- 2026-11-26 — the supplementary archive follows the final Supplementary Section S13: outputs of
-  analyses that the article no longer reports were removed (one table, and the corresponding
-  columns and rows of three mixed tables; every other value is unchanged); the previous state
-  remains in the history of `main` (commit `197eab8`). The links of the README and of
-  `docs/dashboard.md` also work in the anonymised copy for peer review. Models,
-  classifications, results tables and the release files of v1.0.0 are unchanged.
-- 2026-12-09 — streamlined reporting and curation of the supplementary archive, following the
-  final supplementary material: analyses that the article no longer reports were removed (the
-  independent-block bootstrap rows, the paired contrasts at the adopted K, the combined-type
-  rows of the Tel Aviv-Yafo A2 analysis and the NMI columns of the imagery-source
-  sensitivity); repeated quantities were reduced to one value per model, statistic and scope;
-  all archive tables and the thirteen-city example tables follow one naming convention
-  (statistics, K and adopted, model and scope, block keys, units; the A2 block area is now in
-  ha, its earlier column held m²); the dimensionality diagnostics and the pooled type profiles
-  come from the full study outputs. New documentation tables: the descriptor and image-measure
-  dictionaries, the image-component names, the descriptor-group mapping and the values of
-  Figure 6b (`representations/`), the complete pooled type profiles and the representative
-  blocks of Figures 4 and S2 (`type_profiles/`). The PERMANOVA implementation check moved to
-  `verification/`. Values are copied digit for digit from the study outputs; no result changed
-  (details: curation record of the archive `README.md`). The previous state remains in the
-  history of `main` (commit `591017f`). Models, classifications, results tables
-  (`results/<set>/`), the dashboard and the release files of v1.0.0 are unchanged.
+- `results/type_numbering.csv`: the article's numbering of the pooled types; the `code` and `colour` of the pooled
+  rows of `results/<set>/types.csv` follow it, and the computational ids are unchanged;
+- `results/supplementary_archive/`: the extended results cited by the supplementary material (Supplementary Section
+  S9), one value per model, statistic and scope, including the numbers of Figure 8 and the exploratory Tel Aviv-Yafo
+  comparison with coordinate groups (Supplementary Section S7);
+- `results/thirteen_cities/revision_type_examples/`: thirteen-city type profiles by city and the units of Figure 10;
+- `verification/landuse_permanova_check.csv`: the implementation check of the land-use composition R²;
+- the article's terminology: representation C is called *combined* (the package name `urban-block-morphology-united`
+  is kept so that links stay valid) and B *image*;
+- the dashboard: the article's title, labels, type codes and colours, and the per-city scope marked as supplementary
+  to the pooled classifications; block labels and data unchanged.
+
+Outputs of analyses that the article does not report are not included. Earlier states of every file remain in the
+Git history.

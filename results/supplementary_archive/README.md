@@ -26,7 +26,7 @@ Paths are relative to this folder (`results/supplementary_archive/`) unless stat
 | Land-use composition R²: values, bootstrap, implementation check | `external_assessment/landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `verification/landuse_permanova_check.csv` (from the repository root) | composition R² of the pooled models at K = 8, 10, 12, over all blocks and within each city; spatial CIs of each representation at K = 10 (A also at K = 8) and of the paired differences at K = 10; the R² of the study code, the distance form and principal-coordinate space |
 | Dispersion (PERMDISP) by scope and type | `external_assessment/landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv` | PERMDISP at K = 10: F, permutation p and distances to the type centroids, over all blocks and within each city |
 | Land-use mixing entropy (effect sizes) | `external_assessment/landuse_mixing_entropy_effect_sizes.csv` | mixing-entropy η²H of the city models and the pooled models at their adopted K (pooled models within each city and at K = 8, 10, 12: `matched_k_all_measures.csv`) |
-| Tel Aviv-Yafo A3, the dominant morphometric type: profiles, separation of every measure, year effect sizes, representatives | `tel_aviv_dominant_morphometric_type/` | A3 by image type: profiles, cross-tabulation, separation of the four principal image subgroups (median and maximum η² and every measure), construction-year effect sizes, representative blocks |
+| Tel Aviv-Yafo A3, the dominant morphometric type (Figure 8, Supplementary Section S7): profiles, distributions, separation of every measure, year effect sizes, representatives | `tel_aviv_dominant_morphometric_type/` | A3 by image type: profiles, the numbers of Figure 8 (`subgroup_distributions.csv`), cross-tabulation, separation of the four principal image subgroups (median and maximum η² and every measure), construction-year effect sizes including the exploratory comparison with coordinate groups (Section S7), representative blocks |
 | Thirteen-city type profiles and examples | `results/thirteen_cities/revision_type_examples/` (from the repository root) | pooled combined types by city, type summary, the units of Figure 10 (selection rules in its `README.md`) |
 | Assignments, models (selection and stability diagnostics) and types of both samples | `results/three_cities/`, `results/thirteen_cities/` (from the repository root) | every block's types; every model (`models.csv`: d, K, rule status, silhouette, gap above the noise baseline, stability median and interquartile range, K repeatability); every type (`docs/results.md`) |
 | Type numbering: computational identifiers and publication codes | `results/type_numbering.csv` (from the repository root) | for every pooled type of both samples: computational cluster id (as in `assignments.csv`), publication number and code, name, colour and ordering group |
@@ -152,7 +152,7 @@ their area inside the embedding (154 m) or component (169 m) window; `median_blo
   intervals were computed for these values).
 
 Single-representation intervals at K = 10 for B and C (whose adopted K is 10) come from the adopted-K bootstrap run
-and are the intervals of Figure 7a; A at K = 10 and the paired differences come from the K = 10 run (Table S8). Each
+and are the intervals of Figure 7a; A at K = 10 and the paired differences come from the K = 10 run (Table S3). Each
 run uses its own resampling draws.
 
 ### tel_aviv_dominant_morphometric_type/
@@ -177,6 +177,16 @@ code. Rows in type order.
   dated blocks; the city-wide rows (all blocks, other blocks) are given for reference.
 - `representatives.csv`: `B_type`, `B_code`, `block_key`, `block_id`, `dist_to_type_centre` (the blocks of Figure
   8).
+- `subgroup_distributions.csv`: the numbers shown in Figure 8. One row per principal image subgroup (`B_type`,
+  `B_code`) or the four together (`four`) and `measure` (`height_m`, `gsi`, `mean_footprint_m2`, `block_area_ha`,
+  `share_c3` vegetation, `share_c1` roads/paving, `construction_year` of the dated blocks): `n` and the 10th, 25th,
+  50th, 75th and 90th percentiles (`q10`, `q25`, `median`, `q75`, `q90`). The figure draws the interquartile ranges
+  and medians of the six measures (reference lines: medians of the four together) and the construction-year
+  percentiles; the medians equal those of `profiles.csv`.
+
+The comparison of construction-year associations between the image types and four groups of block coordinates
+(`year_eta.csv`, `grouping` = `location only ...` and the within-location estimate) is a supplementary exploratory
+analysis (Supplementary Section S7); the main text of the article does not report it.
 
 ## Selection of the representative blocks and units
 
@@ -206,46 +216,12 @@ code. Rows in type order.
 
 ## Curation record
 
-- 2026-12-14, Section 4.4 revision (no value changed): the thirteen-city examples (now Figure 10) follow new
-  author-approved rules: one row per morphological family (the family's type present in most cities: U1, U7, U9,
-  U13) plus the high-rise type U10, up to four cities each (one per continent, completed by normalised mass), and in
-  each city the unit nearest the type's median profile in that city. `revision_type_examples/examples.csv` holds the
-  20 units shown; the 13 units of the earlier rules (R1-R4) are in the repository history. The reference-sample
-  composition figure of the submitted manuscript (Figure 8) is no longer in the manuscript; its values are archived
-  as `type_profiles/city_normalised_composition_three_cities.csv`. Types with at least 70 % (reference sample) or
-  50 % (international sample) of their city-normalised composition in one city are called city-concentrated; the
-  column `city_specific` of `type_summary.csv` keeps its name. Figure 6 of the submitted manuscript was split: the
-  descriptor-group η² values (`representations/descriptor_group_eta2_pooled.csv`) are Figure 6 and the Tel Aviv-Yafo
-  A3 case (`tel_aviv_dominant_morphometric_type/`) is Figure 8; the thirteen-city figures are Figures 9 and 10.
-- 2026-12-13, morphological type numbering (no value changed): types are numbered in each classification in
-  a morphological sequence (perimeter; fine- and medium-grain; large-footprint and high-rise; open blocks and
-  superblocks), mapped to the computational ids in `results/type_numbering.csv`. `code` columns carry the new
-  publication codes and the type tables are in type order; `type` columns keep the computational ids; added
-  `type_code` (`external_assessment/landuse_dispersion_by_type.csv`, thirteen-city examples) and `B_code`, and a
-  `type` column in `type_profiles/representative_blocks_three_cities.csv`. The former `tel_aviv_a2/` (A2 = the
-  computational id 2, now A3) is `tel_aviv_dominant_morphometric_type/`, with numbering-independent column and
-  scope names. Supplement cross-references follow the final supplement (index in Section S9). Earlier entries
-  below use the codes of their time.
-- 2026-11-26: no price outputs (the article no longer reports the exploratory price assessment).
-- 2026-12-09, streamlined reporting: the independent-block bootstrap rows, the paired contrasts at the adopted K and
-  the combined-type rows of the Tel Aviv-Yafo A2 analysis were removed; the PERMANOVA implementation check moved to
-  `verification/`.
-- 2026-12-09, final curation (no result changed):
-  - removed: the NMI columns of `robustness/imagery_source_sensitivity.csv` (the article does not report NMI); the
-    `adopted` rows of `matched_k_all_measures.csv`, which repeated the K = 8 (A) and K = 10 (B, C) rows (now the
-    `adopted` column); the composition R² column of that table (a second implementation of the values in
-    `landuse_composition_r2_points.csv`, equal to within 1e-7; both are compared in
-    `verification/landuse_permanova_check.csv`); the K = 10-run intervals of B and C in the two bootstrap tables,
-    which repeated the adopted-K intervals of the same models with other draws (land use: identical values); the
-    constant columns `bootstrap` and `setting` and the empty interval columns of the mixing-entropy table;
-  - one naming convention: statistic names, `K` and `adopted`, `model` and `scope`, `contrast`, `point`, block keys
-    as in `assignments.csv`, image-component ids `share_c0`–`share_c4`, units in column names; the A2 profiles give
-    block area in ha (the earlier column `block_ha` held m²);
-  - from the full study outputs instead of the printed tables: the dimensionality diagnostics (full precision, with
-    the missing-height screening values) and the pooled type profiles (three decimals as stored, all five
-    image-component shares);
-  - added documentation: the image-measure dictionary, the component names, the descriptor-group mapping and the
-    representative blocks of Figures 4 and S2;
-  - values are copied digit for digit from the study outputs; in the earlier versions, CSV parsing had changed the
-    16th-17th significant digit of 447 values in 19 files (relative difference below 1e-13).
-- Earlier states remain in the history of `main`; the complete study outputs remain with the authors.
+- Values are copied digit for digit from the study outputs; nothing is recomputed or rounded here, and every
+  file holds one value per model, statistic and scope.
+- Outputs of analyses that the article does not report are not included; the reference-sample composition of the
+  pooled types, which the article no longer shows as a figure, is kept as
+  `type_profiles/city_normalised_composition_three_cities.csv`.
+- Publication codes follow `results/type_numbering.csv`; `type` columns keep the computational ids.
+- The Tel Aviv-Yafo comparison with coordinate groups is a supplementary exploratory analysis (Section S7).
+- Earlier states of every file remain in the Git history of `main`; the complete study outputs remain with the
+  authors.

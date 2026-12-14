@@ -31,5 +31,4 @@ street enclosures, building patches or analytical partitions (`origin`). Block k
     descriptors (height, GSI, FSI, mean footprint, building density, shared walls, street-edge share, unit area)
     and the five image-component shares (median/IQR standardised, the two groups weighted equally, as in the
     combined representation).
-  The examples of the submitted manuscript (Figure 10: rules R1-R4, each unit nearest its type's overall median
-  profile) are in the repository history.
+  Earlier example selections are in the repository history.
