@@ -106,9 +106,10 @@ their area inside the embedding (154 m) or component (169 m) window; `median_blo
 - `image_measure_dictionary.csv`: `group`, `measure`, `definition`, `unit` (23 rows). Every measure is computed on
   the 128 × 128 component map (1.32 m cells) of the 169 m window centred on the unit, including its surroundings;
   in representation B each measure is standardised and weighted 1.5 next to the 50 embedding components.
-- `image_component_names.csv`: `set`, `city`, `component` (c0–c4), `name`. The five components are fitted once per
-  sample; their names come from street, footprint and greenness enrichment in each city, so the same id can carry
-  different names in different cities (three-city sample: c1 roads/paving and c4 buildings everywhere; c2 and c3
+- `image_component_names.csv`: `set`, `city`, `component` (c0–c4), `name`. The five visual components were fitted once
+  using patch features from sampled blocks in the earlier study areas and applied unchanged across all cities in both
+  study samples. Their names come from street, footprint and greenness enrichment in each city, so the same id can
+  carry different names in different cities (three-city sample: c1 roads/paving and c4 buildings everywhere; c2 and c3
   open ground 2 and vegetation in Tel Aviv-Yafo, vegetation and open ground 2 in Manhattan and Amsterdam). The
   analysis uses the ids.
 - `descriptor_group_mapping.csv`: `descriptor_set` (`morphometric`, `image`), `measure`, `dictionary_group` (the
