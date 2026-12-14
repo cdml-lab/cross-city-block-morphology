@@ -10,17 +10,26 @@ street enclosures, building patches or analytical partitions (`origin`). Block k
   `share_of_city` (share of the city's units), `normalised_mass` (the type's share of the city's units divided by
   the sum of these shares over the thirteen cities), `present` (normalised mass >= 0.5/13), `origins` (units by
   origin) and the medians of `height_m` (footprint-weighted mean building height), `gsi`, `fsi`,
-  `mean_footprint_m2`, `buildings_per_ha`, `shared_walls`, `street_edge` and `block_area_ha` (unit area).
+  `mean_footprint_m2`, `buildings_per_ha`, `shared_walls`, `street_edge` and `block_area_ha` (unit area). Table S4
+  of the supplement prints the rows of the types in `examples.csv` where `present` is true.
 - `type_summary.csv` - per type (in type order): `present_cities` (number) and `cities`, `continents`,
-  `city_specific` (>= 50 % of
-  the normalised mass in one city), `top_city`, `top_mass`, `units`, and the range of city medians relative to the
-  range of type medians.
-- `examples.csv` - the units shown in Figure 10 (`role`, `type`, `type_code`, `city`, `block_key`, `block_id`,
-  `origin`) with
-  their own values (columns as above) and image-component shares `share_c0`-`share_c4` (component names by city:
-  `results/supplementary_archive/representations/image_component_names.csv`). Chosen by fixed rules: (R1) the type
-  present in most cities, in one present city per continent; (R2) among the other types present in >= 4 cities, the
-  one most different from R1, in every city where it is present; (R3) the two city-specific types closest in median
-  height and coverage; (R4) the other city-specific types, each in its main city. Each unit is the one nearest its
-  type's median profile of the eight key descriptors and the five image-component shares (median/IQR standardised,
-  the two groups weighted equally, as in the combined representation).
+  `city_specific` (true for a city-concentrated type: >= 50 % of the normalised mass in one city; the column keeps
+  its original name), `top_city`, `top_mass`, `units`, and the range of city medians relative to the range of type
+  medians.
+- `examples.csv` - the units shown in Figure 9 (`role`, `type`, `type_code`, `city`, `block_key`, `block_id`,
+  `origin`) with their own values (columns as above) and image-component shares `share_c0`-`share_c4` (component
+  names by city: `results/supplementary_archive/representations/image_component_names.csv`), in the order of the
+  figure. Chosen by fixed rules (no unit replaced by hand):
+  - types (`role` = the morphological family, the ordering group of `results/type_numbering.csv`): in each family
+    (perimeter; fine/medium-grain; large-footprint/high-rise; open/superblock), the type present in the most
+    cities, ties broken by the number of units (U1, U7, U9, U13); in addition U10, the only high-rise type
+    ("towers"), as a second row of its family (`role` ending in "high-rise");
+  - cities: up to four per type: the city with the largest normalised mass on each continent where the type is
+    present, in decreasing normalised mass; types present on fewer than four continents are completed with their
+    other present cities in decreasing normalised mass (Mumbai for U7, Montreal for U10);
+  - unit: the unit of the type in that city nearest the type's median profile in that city, in the eight key
+    descriptors (height, GSI, FSI, mean footprint, building density, shared walls, street-edge share, unit area)
+    and the five image-component shares (median/IQR standardised, the two groups weighted equally, as in the
+    combined representation).
+  The examples of the submitted manuscript (Figure 10: rules R1-R4, each unit nearest its type's overall median
+  profile) are in the repository history.

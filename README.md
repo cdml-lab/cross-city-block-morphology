@@ -34,7 +34,7 @@ is reported as a fallback).
 | `results/three_cities/`, `results/thirteen_cities/` | primary results: the types of every block, every model with its selection and stability diagnostics, every type |
 | `results/type_numbering.csv` | the publication numbering of the pooled types: computational cluster id → number, code, name, colour, ordering group |
 | `results/supplementary_archive/` | extended results of the supplementary material (Supplementary Section S9) |
-| `results/thirteen_cities/revision_type_examples/` | thirteen-city type profiles by city and the units shown in Figure 10 |
+| `results/thirteen_cities/revision_type_examples/` | thirteen-city type profiles by city and the units shown in Figure 9 |
 | `verification/` | reproduction reports and the implementation check of the land-use composition R² |
 | `docs/` | the dashboard (`index.html`, served by GitHub Pages) and the documentation: method, results, reproduction, data, dashboard |
 | `environment.yml`, `requirements.txt`, `requirements-lock.txt` | environments |
@@ -42,8 +42,8 @@ is reported as a fallback).
 
 ## Dashboard
 
-All blocks of both city sets, the city models and the pooled models of the three
-classifications, building heights, coverage and intensity, in 2D and 3D. The dashboard is
+All blocks of both city sets, the pooled models of the three classifications (the article's
+primary framework) and the supplementary city models, building heights, coverage and intensity, in 2D and 3D. The dashboard is
 one self-contained file, `docs/index.html` (41 MB):
 
 - view in the browser: https://cdml-lab.github.io/cross-city-block-morphology/
@@ -138,10 +138,10 @@ the Tel Aviv-Yafo case. Archive index (paths from the repository root):
 | `results/supplementary_archive/robustness/` | `fusion_weight_sensitivity.csv`, `imagery_source_sensitivity.csv` | fusion-weight and imagery-source sensitivity |
 | `results/supplementary_archive/image_support/` | `spatial_support.csv` | image-window coverage by city |
 | `results/supplementary_archive/representations/` | `morphometric_descriptor_dictionary.csv`, `image_measure_dictionary.csv`, `image_component_names.csv`, `descriptor_group_mapping.csv`, `descriptor_group_eta2_pooled.csv` | the 46 descriptors and 23 image measures, the image-component names, the descriptor groups and their η² (Figure 6b) |
-| `results/supplementary_archive/type_profiles/` | `pooled_type_profiles_three_cities.csv`, `representative_blocks_three_cities.csv` | the 28 pooled type profiles and the blocks of Figures 4 and S2 |
+| `results/supplementary_archive/type_profiles/` | `pooled_type_profiles_three_cities.csv`, `representative_blocks_three_cities.csv`, `city_normalised_composition_three_cities.csv` | the 28 pooled type profiles, the blocks of Figures 4 and S2, and the city-normalised composition of the pooled types (Section 4.4) |
 | `results/supplementary_archive/external_assessment/` | `matched_k_all_measures.csv`, `effect_sizes_by_scope.csv`, `paired_bootstrap_eta2_all.csv`, `landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv`, `landuse_mixing_entropy_effect_sizes.csv` | construction year and land use: matched K, city and pooled models, paired spatial bootstrap, dispersion, mixing entropy |
 | `results/supplementary_archive/tel_aviv_dominant_morphometric_type/` | `profiles.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type (A3) by image type |
-| `results/thirteen_cities/revision_type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv` | thirteen-city type profiles by city and the units of Figure 10 (rules in its `README.md`) |
+| `results/thirteen_cities/revision_type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv` | thirteen-city type profiles by city and the units of Figure 9 (rules in its `README.md`) |
 | `verification/` | `landuse_permanova_check.csv` | implementation check of the land-use composition R² |
 
 ## Not included
@@ -170,6 +170,18 @@ Release v1.0.0 is the archived state of 8 November 2026 and is unchanged. Later 
 `main` are documented here; models, classifications and results tables of v1.0.0 are not
 modified.
 
+- 2026-12-14 — Section 4.4 revision of the article: the thirteen-city examples (now Figure 9)
+  follow new rules: one row per morphological family (the family's type present in most cities:
+  U1, U7, U9, U13) plus the high-rise type U10, up to four cities each (one per continent,
+  completed by normalised mass), and in each city the unit nearest the type's median profile in
+  that city (`results/thirteen_cities/revision_type_examples/`, rules in its `README.md`; the 13
+  units of the earlier rules remain in the history). The reference-sample composition figure
+  (Figure 8 of the submitted article) is no longer in the article; its values are archived as
+  `results/supplementary_archive/type_profiles/city_normalised_composition_three_cities.csv`.
+  Types concentrated in one city are called city-concentrated (the column `city_specific` of
+  `type_summary.csv` keeps its name). Dashboard: the per-city scope is marked as supplementary
+  to the pooled classifications. Models, classifications, assignments, type codes, names and
+  colours are unchanged.
 - 2026-12-13 — morphological type numbering, following the revised article: the pooled types of
   each classification are numbered from 1 in a morphological sequence (perimeter blocks;
   fine- and medium-grain blocks; large-footprint and high-rise blocks; open blocks and

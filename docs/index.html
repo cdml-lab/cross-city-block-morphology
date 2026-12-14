@@ -243,9 +243,11 @@ a{color:var(--accent2)}
 
   <h5 id="h_scope">Classification scope</h5>
   <ul>
-  <li><b>Per city</b>: each city is clustered on its own. Types are
-  specific to that city, so the same colour in two cities is not the same
-  type. Tel Aviv-Yafo, Manhattan and Amsterdam show their city models of the
+  <li><b>Per city (supplementary)</b>: each city is clustered on its own.
+  The article uses these city models as supplementary analyses; the pooled
+  classifications are its primary framework. Each city's types belong to its
+  own model, so the same colour in two cities is not the same type. Tel
+  Aviv-Yafo, Manhattan and Amsterdam show their city models of the
   three-city set.</li>
   <li><b>3 cities (pooled)</b>: one clustering over Tel Aviv-Yafo, Manhattan
   and Amsterdam.</li>
@@ -829,7 +831,7 @@ function buildControls(){
     : 'one panel per active city, coloured by the selection below';
   const sc = document.getElementById('scopechips');
   sc.innerHTML = '';
-  [["city", "Per city"], ["local", "Local (pooled)"],
+  [["city", "Per city (supplementary)"], ["local", "Local (pooled)"],
    ["global", "3 cities (pooled)"],
    ["universal", "13 cities (pooled)"]].forEach(([k, lb]) => {
     const meta = {local: LMETA, global: GMETA, universal: UMETA}[k];
@@ -853,7 +855,8 @@ function buildControls(){
     : scope === 'universal'
     ? 'one clustering over all thirteen cities — the same colour is the '
       + 'same block type on every continent'
-    : 'each city clustered on its own — types are city-specific';
+    : 'each city clustered on its own (supplementary city models): the same colour in two cities '
+      + 'is not the same type';
   const chips = document.getElementById('citychips');
   chips.innerHTML = '';
   CODES().filter(c => BAKED.has(c)).forEach(code => {
