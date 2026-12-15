@@ -4,7 +4,9 @@ Numerical outputs and documentation of the extended results archive cited by the
 "Measuring and Learning Urban Form: A Cross-City Comparison of Morphometric and Self-Supervised Representations". All
 files are aggregate statistics of the published models or documentation; no figures, imagery, image features,
 block-level construction years or land-use records are included (those layers are available from the providers cited
-in the article). Values are given at the precision of the study outputs; the article rounds them.
+in the article). Values are given at the precision of the study outputs; the article rounds them. They are archived
+numerical results: they were computed after fitting with the study's analysis scripts, which are not part of the
+repository, and its code does not recompute them (repository README, *What is reproducible and what is archived*).
 
 Paths are relative to this folder (`results/supplementary_archive/`) unless stated otherwise.
 

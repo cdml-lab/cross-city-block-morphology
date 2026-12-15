@@ -14,6 +14,10 @@ python scripts/check_reproduction.py configs/thirteen_cities.yaml --inputs ../st
 `--tracks A` (or `B`, `C`) checks one classification only. The script prints one line per
 model and `REPRODUCTION_OK` or `REPRODUCTION_DIFFERS`.
 
+The check does not recompute the partition stability and K repeatability in `results/<set>/models.csv` (stability
+procedure of the packages) or the archived numerical results in `results/supplementary_archive/` and
+`results/thirteen_cities/type_examples/` (repository README, *What is reproducible and what is archived*).
+
 ## Inputs
 The inputs are the study's precomputed values, one folder per city:
 

@@ -108,10 +108,43 @@ image features are derived from licensed aerial imagery and are not part of this
 repository (`docs/reproduction.md`). All 54 models were reproduced exactly on 8 November
 2026 (`verification/`).
 
+## What is reproducible and what is archived
+
+**Reproducible with the released code.** From the study inputs (`docs/reproduction.md`), the packages at v1.0.0 and
+`scripts/check_reproduction.py` refit all 54 models and reproduce:
+
+- the type of every block in every model (`results/<set>/assignments.csv`) and therefore the number of blocks of
+  every type in `results/<set>/types.csv`;
+- the model selection at the configured d: K, the status of the K rule and the K sweeps, including the silhouette,
+  gap above noise, elbow and smallest type in `results/<set>/models.csv`.
+
+The inputs are computed with the same packages: the descriptors and sampling units from open data
+(`urban-block-morphology-morphometric`) and the image features from aerial imagery (`urban-block-morphology-ssl`;
+the imagery is licensed and not included, and the study's features are available on request). The type medians in
+`types.csv` follow from the reproduced types and the descriptors. The partition stability and K repeatability in
+`models.csv` were computed with the stability procedure of the packages (100 refits on 80 % subsamples and 100 K
+repeats; the packages' defaults use fewer); `scripts/check_reproduction.py` does not recompute them.
+
+**Archived numerical results.** The following values were computed after fitting with the study's analysis scripts,
+which are not part of this repository, partly from data that are not included (construction-year and land-use
+records, aerial imagery). They are provided as numbers and are not recomputed by the code of this repository:
+
+- `results/supplementary_archive/`: the dimensionality-rule diagnostics that set d, the fusion-weight and
+  imagery-source sensitivity, the image-window coverage, the descriptor-group η² (Figure 6), the pooled type
+  profiles, representative blocks and city-normalised composition, the construction-year and land-use assessments
+  (matched K, effect sizes with spatial bootstrap intervals, composition R², dispersion, mixing entropy, modal use)
+  and the Tel Aviv-Yafo case (Figure 8);
+- `results/thirteen_cities/type_examples/`: the thirteen-city type profiles by city and the units of Figure 10 and
+  Supplementary Figure S4;
+- `verification/landuse_permanova_check.csv`: the implementation check of the composition R².
+
+`results/type_numbering.csv` records the article's numbering of the pooled types; `scripts/check_type_numbering.py`
+checks it against the types tables.
+
 ## Results
 
-Primary results, reproduced by `scripts/check_reproduction.py` (`docs/results.md` documents
-every column):
+Primary results (`docs/results.md` documents every column; what `scripts/check_reproduction.py` reproduces is listed
+above):
 
 | file | content |
 |---|---|
@@ -132,7 +165,7 @@ thirteen-city combined types (thirteen-city A1–A12 and B1–B11 in this reposi
 `<track><type>`).
 
 Supplementary results: the extended results that the supplementary material cites
-are aggregate statistics in `results/supplementary_archive/`;
+are archived aggregate statistics in `results/supplementary_archive/`;
 its `README.md` gives the index, the conventions, every column, the
 selection rules of the representative blocks and the relationship to the earlier studies.
 They cover model selection, robustness, the primary external assessments (construction year

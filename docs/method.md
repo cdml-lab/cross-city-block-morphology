@@ -58,10 +58,10 @@ the thirteen-city set, Esri World Imagery was retrieved at zoom level 19.
 Spatial support: both image windows are squares centred on the unit centroid (moved inside
 the image extent where necessary). The embedding window (154 m) dims pixels outside the unit
 to 35 % but keeps them in the input; the 23 component measures are computed over the whole
-169 m structure window, not only inside the unit. In the three-city set the whole block lies
-inside the 154 m window for 64.6 % of blocks (169 m: 69.7 %), and for the median block about
-two thirds of each window lies outside the block. The image representation therefore
-describes each unit together with its immediate surroundings.
+169 m structure window, not only inside the unit. In the three-city set the embedding window
+covers at least 99 % of the block for 64.6 % of blocks (60.7–66.4 % by city) and the 169 m
+window for 69.7 %; the median block occupies 33 % and 28 % of the two windows. The image
+representation therefore describes each unit together with its immediate surroundings.
 
 ## C · combined
 Variance-balanced feature fusion: the standardised morphometric matrix of A and the matrix
@@ -103,7 +103,7 @@ use the same d.
 
 Construction years and every other external variable play no part.
 
-**Outcomes** (the rule applied to every candidate, with the criterion that excluded it; adopted d in bold):
+**Outcomes** (Summary of the dimensionality-selection outcomes, with the criterion that excluded each non-qualifying candidate; adopted d in bold):
 
 | set | classification | d | K | C1 gap Δ | C2 stability (d vs 2) | C3 K repeat (d vs 2) | E1 V (d vs 2) | qualifies |
 |---|---|---|---|---|---|---|---|---|
