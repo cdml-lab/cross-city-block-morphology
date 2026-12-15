@@ -35,8 +35,8 @@ is reported as a fallback).
 | `scripts/check_type_numbering.py` | checks the type numbering table against the types tables |
 | `results/three_cities/`, `results/thirteen_cities/` | primary results: the types of every block, every model with its selection and stability diagnostics, every type |
 | `results/type_numbering.csv` | the publication numbering of the pooled types: computational cluster id → number, code, name, colour, ordering group |
-| `results/supplementary_archive/` | extended results of the supplementary material (Supplementary Section S9) |
-| `results/thirteen_cities/revision_type_examples/` | thirteen-city type profiles by city and the units shown in Figure 10 |
+| `results/supplementary_archive/` | extended results cited by the supplementary material |
+| `results/thirteen_cities/type_examples/` | thirteen-city type profiles by city and the units shown in Figure 10 and Supplementary Figure S4 |
 | `verification/` | reproduction reports and the implementation check of the land-use composition R² |
 | `docs/` | the dashboard (`index.html`, served by GitHub Pages) and the documentation: method, results, reproduction, data, dashboard |
 | `environment.yml`, `requirements.txt`, `requirements-lock.txt` | environments |
@@ -69,6 +69,11 @@ Each set has one pooled model per classification and one model per city: 12 mode
 three-city set and 42 in the thirteen-city set, 54 in all. The settings of every model are
 in `configs/three_cities.yaml` and `configs/thirteen_cities.yaml`; how d was decided is in
 `docs/method.md`.
+
+The packages' configurations name these sets GLOBAL (the three-city set) and UNIVERSAL (the thirteen-city set).
+Their LOCAL set comes from an earlier study and is not part of this article; the examples and verification records
+of the image and combined packages (`urban-block-morphology-ssl`, `urban-block-morphology-united`) cover that LOCAL
+set. The models of this article are checked by `scripts/check_reproduction.py` (records in `verification/`).
 
 ## Install
 
@@ -127,7 +132,7 @@ thirteen-city combined types (thirteen-city A1–A12 and B1–B11 in this reposi
 `<track><type>`).
 
 Supplementary results: the extended results that the supplementary material cites
-(Supplementary Section S9) are aggregate statistics in `results/supplementary_archive/`;
+are aggregate statistics in `results/supplementary_archive/`;
 its `README.md` gives the index, the conventions, every column, the
 selection rules of the representative blocks and the relationship to the earlier studies.
 They cover model selection, robustness, the primary external assessments (construction year
@@ -142,8 +147,8 @@ the Tel Aviv-Yafo case. Archive index (paths from the repository root):
 | `results/supplementary_archive/representations/` | `morphometric_descriptor_dictionary.csv`, `image_measure_dictionary.csv`, `image_component_names.csv`, `descriptor_group_mapping.csv`, `descriptor_group_eta2_pooled.csv` | the 46 descriptors and 23 image measures, the image-component names, the descriptor groups and their η² (Figure 6) |
 | `results/supplementary_archive/type_profiles/` | `pooled_type_profiles_three_cities.csv`, `representative_blocks_three_cities.csv`, `city_normalised_composition_three_cities.csv` | the 28 pooled type profiles, the blocks of Figures 4 and S2, and the city-normalised composition of the pooled types (Section 4.4) |
 | `results/supplementary_archive/external_assessment/` | `matched_k_all_measures.csv`, `effect_sizes_by_scope.csv`, `paired_bootstrap_eta2_all.csv`, `landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv`, `landuse_mixing_entropy_effect_sizes.csv` | construction year and land use: matched K, city and pooled models, paired spatial bootstrap, dispersion, mixing entropy |
-| `results/supplementary_archive/tel_aviv_dominant_morphometric_type/` | `profiles.csv`, `subgroup_distributions.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type (A3) by image type: the numbers of Figure 8, and the exploratory comparison with coordinate groups (Supplementary Section S7) |
-| `results/thirteen_cities/revision_type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv` | thirteen-city type profiles by city and the units of Figure 10 (rules in its `README.md`) |
+| `results/supplementary_archive/tel_aviv_dominant_morphometric_type/` | `profiles.csv`, `subgroup_distributions.csv`, `crosstab.csv`, `separation_summary.csv`, `descriptor_eta2.csv`, `component_eta2.csv`, `year_eta.csv`, `representatives.csv` | the dominant Tel Aviv-Yafo morphometric type (A3) by image type: the numbers of Figure 8, and the exploratory comparison with coordinate groups (Supplementary Section S3) |
+| `results/thirteen_cities/type_examples/` | `type_city_profiles.csv`, `type_summary.csv`, `examples.csv`, `examples_figure_s4.csv` | thirteen-city type profiles by city and the units of Figure 10 and Supplementary Figure S4 (rules in its `README.md`) |
 | `verification/` | `landuse_permanova_check.csv` | implementation check of the land-use composition R² |
 
 ## Not included
@@ -174,10 +179,13 @@ article:
 
 - `results/type_numbering.csv`: the article's numbering of the pooled types; the `code` and `colour` of the pooled
   rows of `results/<set>/types.csv` follow it, and the computational ids are unchanged;
-- `results/supplementary_archive/`: the extended results cited by the supplementary material (Supplementary Section
-  S9), one value per model, statistic and scope, including the numbers of Figure 8 and the exploratory Tel Aviv-Yafo
-  comparison with coordinate groups (Supplementary Section S7);
-- `results/thirteen_cities/revision_type_examples/`: thirteen-city type profiles by city and the units of Figure 10;
+- `results/supplementary_archive/`: the extended results cited by the supplementary material, one value per model, statistic and scope, including the numbers of Figure 8 and the exploratory Tel Aviv-Yafo
+  comparison with coordinate groups (Supplementary Section S3);
+- `results/thirteen_cities/type_examples/`: thirteen-city type profiles by city and the units of Figure 10
+  and Supplementary Figure S4 (`examples_figure_s4.csv`, the nine pooled combined types that Figure 10 does not show);
+- the technical details that the restructured supplementary material (Sections S1–S4) summarises: `docs/method.md`
+  (data preparation, spatial units, image representation, model selection, assessment records), `docs/results.md`
+  (naming vocabulary) and `results/supplementary_archive/README.md` (recurrence counts, Tel Aviv-Yafo details);
 - `verification/landuse_permanova_check.csv`: the implementation check of the land-use composition R²;
 - the article's terminology: representation C is called *combined* (the package name `urban-block-morphology-united`
   is kept so that links stay valid) and B *image*;

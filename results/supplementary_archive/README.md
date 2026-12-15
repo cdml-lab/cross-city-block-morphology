@@ -1,6 +1,6 @@
 # Extended results archive (supplementary material)
 
-Numerical outputs and documentation of the extended results archive (Supplementary Section S9) of the manuscript
+Numerical outputs and documentation of the extended results archive cited by the supplementary material of the manuscript
 "Measuring and Learning Urban Form: A Cross-City Comparison of Morphometric and Self-Supervised Representations". All
 files are aggregate statistics of the published models or documentation; no figures, imagery, image features,
 block-level construction years or land-use records are included (those layers are available from the providers cited
@@ -12,22 +12,22 @@ Paths are relative to this folder (`results/supplementary_archive/`) unless stat
 
 | Item | File | Content |
 |---|---|---|
-| Morphometric descriptor dictionary (Section S2) | `representations/morphometric_descriptor_dictionary.csv` | the 46 descriptors of representation A: group, name, definition, unit and aggregation |
+| Morphometric descriptor dictionary (manuscript Section 3.2) | `representations/morphometric_descriptor_dictionary.csv` | the 46 descriptors of representation A: group, name, definition, unit and aggregation |
 | Dimensionality rule, every candidate and criterion | `model_selection/dimensionality_rule_diagnostics.csv` | every candidate d of the pooled models of both samples against d = 2: silhouette-gap gain, stability, K repeatability, missing-height screening (E1), exclusions, criteria, adopted d |
 | Fusion-weight sensitivity, by rule and at K = 10 | `robustness/fusion_weight_sensitivity.csv` | morphometric variance share 0.3–0.7: K by rule and K = 10, agreement with the adopted classification (ARI) and with A and B (AMI), type–city Cramér's V, construction-year η²H |
 | Imagery-source sensitivity | `robustness/imagery_source_sensitivity.csv` | Manhattan and Amsterdam re-embedded from the Tel Aviv-Yafo imagery provider: selected K, agreement with the adopted partitions (pooled model and individual-city models), type–city Cramér's V, construction-year and mixing-entropy η²H |
 | Image-window coverage by city | `image_support/spatial_support.csv` | share of blocks at least 99 % inside the 154 m and 169 m windows and share of each window inside the block, by city |
 | η² of descriptor groups, pooled models (Figure 6) | `representations/descriptor_group_eta2_pooled.csv` | mean η² of the descriptors of each group under the pooled A, B and C classifications (the values of Figure 6); group members: `representations/descriptor_group_mapping.csv` |
-| Pooled type profiles, complete (Table S2) | `type_profiles/pooled_type_profiles_three_cities.csv` | the 28 pooled types of A, B and C: code, name, blocks in total and by city, medians of block area, GSI, FSI, height, mean footprint, buildings, shared walls, street edge and the five image-component shares (Table S2 shows a subset) |
-| City-normalised composition of the pooled types, reference sample (Section 4.4) | `type_profiles/city_normalised_composition_three_cities.csv` | for every pooled type of A, B and C: code, name, blocks in total and by city, the city-normalised shares (the type's share of each city's blocks divided by the sum of these shares over the three cities) and the recurrence class of Supplementary Section S4 (common, shared or city-concentrated, with the cities concerned) |
+| Pooled type profiles, complete (Supplementary Table S2) | `type_profiles/pooled_type_profiles_three_cities.csv` | the 28 pooled types of A, B and C: code, name, blocks in total and by city, medians of block area, GSI, FSI, height, mean footprint, buildings, shared walls, street edge and the five image-component shares (Table S2 shows a subset) |
+| City-normalised composition of the pooled types, reference sample (Section 4.4) | `type_profiles/city_normalised_composition_three_cities.csv` | for every pooled type of A, B and C: code, name, blocks in total and by city, the city-normalised shares (the type's share of each city's blocks divided by the sum of these shares over the three cities) and the recurrence class of Supplementary Section S2 (common, shared or city-concentrated, with the cities concerned) |
 | Matched-K assessment, including mixing entropy and modal land use | `external_assessment/matched_k_all_measures.csv` | pooled models refitted at K = 8, 10, 12: construction-year η²H, mixing-entropy η²H and modal-use Cramér's V over all blocks, construction-year and mixing-entropy η²H within each city (composition R²: `landuse_composition_r2_points.csv`) |
-| Effect sizes with 95% CIs by model and scope (Figure 7 and Table S3) | `external_assessment/effect_sizes_by_scope.csv` | spatial CIs: city models at their adopted K (construction-year η²H and composition R²); pooled models within each city at K = 10, A also at its adopted K = 8 (construction-year η²H; composition: `landuse_composition_r2_bootstrap.csv`); paired construction-year differences within each city at K = 10 (C−A, C−B, B−A) |
+| Effect sizes with 95% CIs by model and scope (Figure 7 and Supplementary Table S3) | `external_assessment/effect_sizes_by_scope.csv` | spatial CIs: city models at their adopted K (construction-year η²H and composition R²); pooled models within each city at K = 10, A also at its adopted K = 8 (construction-year η²H; composition: `landuse_composition_r2_bootstrap.csv`); paired construction-year differences within each city at K = 10 (C−A, C−B, B−A) |
 | Paired bootstrap comparisons (spatial resampling) | `external_assessment/paired_bootstrap_eta2_all.csv` | pooled models over all blocks: construction-year and mixing-entropy η²H of each representation at K = 10 (A also at K = 8) with spatial CIs, and paired differences at K = 10 (C−A, C−B, B−A) |
 | Land-use composition R²: values, bootstrap, implementation check | `external_assessment/landuse_composition_r2_points.csv`, `landuse_composition_r2_bootstrap.csv`, `verification/landuse_permanova_check.csv` (from the repository root) | composition R² of the pooled models at K = 8, 10, 12, over all blocks and within each city; spatial CIs of each representation at K = 10 (A also at K = 8) and of the paired differences at K = 10; the R² of the study code, the distance form and principal-coordinate space |
 | Dispersion (PERMDISP) by scope and type | `external_assessment/landuse_dispersion_permdisp.csv`, `landuse_dispersion_by_type.csv` | PERMDISP at K = 10: F, permutation p and distances to the type centroids, over all blocks and within each city |
 | Land-use mixing entropy (effect sizes) | `external_assessment/landuse_mixing_entropy_effect_sizes.csv` | mixing-entropy η²H of the city models and the pooled models at their adopted K (pooled models within each city and at K = 8, 10, 12: `matched_k_all_measures.csv`) |
-| Tel Aviv-Yafo A3, the dominant morphometric type (Figure 8, Supplementary Section S7): profiles, distributions, separation of every measure, year effect sizes, representatives | `tel_aviv_dominant_morphometric_type/` | A3 by image type: profiles, the numbers of Figure 8 (`subgroup_distributions.csv`), cross-tabulation, separation of the four principal image subgroups (median and maximum η² and every measure), construction-year effect sizes including the exploratory comparison with coordinate groups (Section S7), representative blocks |
-| Thirteen-city type profiles and examples | `results/thirteen_cities/revision_type_examples/` (from the repository root) | pooled combined types by city, type summary, the units of Figure 10 (selection rules in its `README.md`) |
+| Tel Aviv-Yafo A3, the dominant morphometric type (Figure 8, Supplementary Section S3): profiles, distributions, separation of every measure, year effect sizes, representatives | `tel_aviv_dominant_morphometric_type/` | A3 by image type: profiles, the numbers of Figure 8 (`subgroup_distributions.csv`), cross-tabulation, separation of the four principal image subgroups (median and maximum η² and every measure), construction-year effect sizes including the exploratory comparison with coordinate groups (Section S3), representative blocks |
+| Thirteen-city type profiles and examples | `results/thirteen_cities/type_examples/` (from the repository root) | pooled combined types by city, type summary, the units of Figure 10 and Supplementary Figure S4 (selection rules in its `README.md`) |
 | Assignments, models (selection and stability diagnostics) and types of both samples | `results/three_cities/`, `results/thirteen_cities/` (from the repository root) | every block's types; every model (`models.csv`: d, K, rule status, silhouette, gap above the noise baseline, stability median and interquartile range, K repeatability); every type (`docs/results.md`) |
 | Type numbering: computational identifiers and publication codes | `results/type_numbering.csv` (from the repository root) | for every pooled type of both samples: computational cluster id (as in `assignments.csv`), publication number and code, name, colour and ordering group |
 
@@ -35,7 +35,7 @@ Further documentation in this folder:
 
 | File | Content |
 |---|---|
-| `representations/image_measure_dictionary.csv` | the 23 image-component measures of representation B: group, name, definition, unit (Table S3 summarises them) |
+| `representations/image_measure_dictionary.csv` | the 23 image-component measures of representation B: group, name, definition, unit |
 | `representations/image_component_names.csv` | the name given to each image component (c0–c4) in each city of both samples |
 | `representations/descriptor_group_mapping.csv` | the group of each morphometric descriptor and image measure in the dictionaries and in the descriptor-group η² values of Figure 6 |
 | `type_profiles/representative_blocks_three_cities.csv` | the blocks shown for the pooled types in Figure 4 (combined) and Figure S2 (morphometric and image) |
@@ -69,13 +69,13 @@ Further documentation in this folder:
 
 ### model_selection/dimensionality_rule_diagnostics.csv
 One row per candidate d > 2 of the pooled models (`set`: `three_cities`, `thirteen_cities`), compared with d = 2 on
-the same data (Supplementary Section S3, Table S1). `K`: K chosen by the K rule at d. `gap_vs_d2`: silhouette gap above the
+the same data (rule and outcomes: `docs/method.md`). `K`: K chosen by the K rule at d. `gap_vs_d2`: silhouette gap above the
 matched Gaussian noise baseline at d minus that at d = 2 (C1 requires at least +0.02). `stability_median_ari`,
 `stability_median_ari_d2`: median pairwise ARI over 100 subsamples of 80 % (C2: not lower than d = 2 by more than
 0.05). `k_repeat_share`, `k_repeat_share_d2`: share of subsamples in which the K rule repeats K (C3: not lower by more
 than 0.10). `missing_height_v`, `missing_height_v_d2`: Cramér's V between type and "unit without any measured height"
 (E1 excludes d if V exceeds that of d = 2 by more than 0.10). `e1_excluded`, `e2_excluded` (E2: no admissible K),
-`c1_met`, `c2_met`, `c3_met`, `pre_registered` (a candidate when the rule was fixed on 22 October 2026),
+`c1_met`, `c2_met`, `c3_met`, `predefined` (a candidate when the rule was fixed on 22 October 2026),
 `qualifies`, `adopted` (the smallest qualifying d; the thirteen-city image model keeps the baseline d = 2, which has
 no row). The final models' silhouette, gap, stability and K repeatability are in `results/<set>/models.csv` (its gap
 comes from the final fit with its own noise draws).
@@ -153,7 +153,7 @@ their area inside the embedding (154 m) or component (169 m) window; `median_blo
   intervals were computed for these values).
 
 Single-representation intervals at K = 10 for B and C (whose adopted K is 10) come from the adopted-K bootstrap run
-and are the intervals of Figure 7a; A at K = 10 and the paired differences come from the K = 10 run (Table S3). Each
+and are the intervals of Figure 7a; A at K = 10 and the paired differences come from the K = 10 run (Supplementary Table S3). Each
 run uses its own resampling draws.
 
 ### tel_aviv_dominant_morphometric_type/
@@ -175,7 +175,11 @@ code. Rows in type order.
 - `year_eta.csv`: `scope` (`TLV dominant-type blocks`, `TLV other blocks`, `TLV all blocks`), `grouping`,
   `year_eta2H`, `n` (dated blocks), `ci_low`, `ci_high` (spatial bootstrap). The estimate within location groups is
   computed in each of the four coordinate groups with at least 30 dated blocks and averaged with weights equal to its
-  dated blocks; the city-wide rows (all blocks, other blocks) are given for reference.
+  dated blocks; the city-wide rows (all blocks, other blocks) are given for reference. The coordinate groups come
+  from K-means (ten initialisations, seed 42) on the polygon centroids of all 986 A3 blocks (UTM zone 36N,
+  EPSG:32636), with as many groups as principal image subgroups (four). `n` counts the dated blocks of the scope;
+  types with fewer than three dated blocks are left out of the effect size (the image-type estimate uses 921 of the
+  923 dated A3 blocks, in seven types), and the bootstrap holds the group assignments fixed.
 - `representatives.csv`: `B_type`, `B_code`, `block_key`, `block_id`, `dist_to_type_centre` (the blocks of Figure
   8).
 - `subgroup_distributions.csv`: the numbers shown in Figure 8. One row per principal image subgroup (`B_type`,
@@ -187,7 +191,7 @@ code. Rows in type order.
 
 The comparison of construction-year associations between the image types and four groups of block coordinates
 (`year_eta.csv`, `grouping` = `location only ...` and the within-location estimate) is a supplementary exploratory
-analysis (Supplementary Section S7); the main text of the article does not report it.
+analysis (Supplementary Section S3); the main text of the article does not report it.
 
 ## Selection of the representative blocks and units
 
@@ -201,9 +205,12 @@ analysis (Supplementary Section S7); the main text of the article does not repor
 - **Figure 8** (`tel_aviv_dominant_morphometric_type/representatives.csv`): for each principal image subgroup of A3,
   the A3 block with an eligible construction year nearest the Tel Aviv-Yafo A3 centroid in the adopted (whitened)
   morphometric space.
-- **Figure 10** (`results/thirteen_cities/revision_type_examples/examples.csv`): the rules in that folder's
-  `README.md` (Supplementary Section S8): one row per morphological family plus the high-rise type, up to four
+- **Figure 10** (`results/thirteen_cities/type_examples/examples.csv`): the rules in that folder's
+  `README.md` (Supplementary Section S4): one row per morphological family plus the high-rise type, up to four
   cities each, the city's most typical unit of the type.
+- **Figure S4** (`results/thirteen_cities/type_examples/examples_figure_s4.csv`): the nine pooled
+  combined types that Figure 10 does not show (U2, U3, U4, U5, U6, U8, U11, U12, U14), with the city and unit rules
+  of Figure 10; a type present in fewer than four cities is shown in its present cities only.
 
 ## Relationship to the earlier studies
 
@@ -213,7 +220,23 @@ analysis (Supplementary Section S7); the main text of the article does not repor
   variables. Manhattan and Amsterdam were not part of that sample.
 - Self-supervised framework (anonymised, 2026): 2,879 image tiles, DINO ViT-B/16, four learned components,
   396-dimensional representation, eleven clusters. Here: DINOv3 ViT-L/16 SAT-493M, five components and a revised
-  representation.
+  representation. The five components were fitted
+  once, with MiniBatch K-means, on DINOv3 patch features of 169 m windows centred on blocks sampled in the earlier
+  study areas (a new sample, not the earlier tiles); the documented configuration is 80 randomly selected blocks per
+  city, and the actual sample membership, including whether every earlier study area contributed, and the exact
+  windows are no longer recoverable. The component names are interpretive labels, not validated semantic
+  segmentation.
+
+## Recurrence of the pooled types
+
+Rules (Supplementary Section S2): a type is present in a city at a city-normalised share of at least 15 % (three
+cities) or 0.5/13 (thirteen cities), and city-concentrated if one city holds at least 70 % or 50 % of it. Three
+cities: C7 is the only combined type present in all three cities (`type_profiles/city_normalised_composition_three_cities.csv`).
+Thirteen cities, computed from `results/thirteen_cities/assignments.csv`: the combined classification has five
+city-concentrated types (U3, U4, U6, U10, U11), the morphometric and image classifications one each (thirteen-city
+A9 and B2); no combined or image type is present in ten or more cities (at most nine: U13, B7), whereas the
+morphometric type A10 is present in twelve. The classifications differ in K and retained dimensions, so these
+counts are descriptive.
 
 ## Curation record
 
@@ -223,6 +246,6 @@ analysis (Supplementary Section S7); the main text of the article does not repor
   pooled types, which the article no longer shows as a figure, is kept as
   `type_profiles/city_normalised_composition_three_cities.csv`.
 - Publication codes follow `results/type_numbering.csv`; `type` columns keep the computational ids.
-- The Tel Aviv-Yafo comparison with coordinate groups is a supplementary exploratory analysis (Section S7).
+- The Tel Aviv-Yafo comparison with coordinate groups is a supplementary exploratory analysis (Section S3).
 - Earlier states of every file remain in the Git history of `main`; the complete study outputs remain with the
   authors.

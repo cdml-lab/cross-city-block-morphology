@@ -13,12 +13,27 @@ or into partitions of about 150 buildings. Minor ways cut blocks where the stree
 hierarchy is incompletely mapped. The rules and parameters are in
 `urban-block-morphology-morphometric` (`docs/method.md`, `configs/sets/thirteen_cities.yaml`).
 
+The thirteen-city set has 280 analytical partitions (k-means on building centroids, about 150 buildings per unit):
+Mumbai 157, Lagos 66, São Paulo 26, Rio de Janeiro 20, Nairobi 9 and Cairo 2. For partitions, thirteen boundary-
+or size-dependent descriptors are set to missing before median imputation (listed in
+`urban-block-morphology-morphometric`, `docs/method.md`). The sensitivity of the thirteen-city classifications to the
+partition seed (42), the target size (150 buildings) or the exclusion of partitions was not tested, and no
+informal-settlement label is used.
+
 ## A · morphometric
 46 descriptors of block size and shape, built intensity, height, building size and shape,
 arrangement, street interface and neighbourhood context, after an explicit missing-data
 treatment (`urban-block-morphology`, descriptor set `morphometric46`; building sources and
 height selection per city in `urban-block-morphology-morphometric`). No building-form input:
 the supervised detector of the earlier framework is not used.
+
+Building heights: in Tel Aviv-Yafo, the OpenStreetMap height, then 3D-GloBFP, then OpenStreetMap storeys × 3.2 m;
+elsewhere the source selected for the city. Missing heights are filled with the median height of the unit's other
+buildings or, if unavailable, of the ten nearest buildings with a known height; storey counts are converted at
+3.2 m per storey. Building measures are computed with momepy 1.0, and the context descriptors average the
+neighbouring units within 25 m (row-standardised fuzzy contiguity). Preprocessing: median imputation, log1p for
+non-negative columns with absolute skewness above 1.5, winsorising at the 0.5 and 99.5 percentiles and
+standardisation without group weights.
 
 ## B · image (DINOv3)
 Each block is cut from the aerial image as a square crop centred on the block, with the
@@ -28,6 +43,17 @@ register tokens excluded), reduced by PCA to 50. Next to it, 23 component-struct
 measures describe the shares, mixing, fragmentation and adjacency of vegetation, roads and
 paving, roofs and open ground, weighted 1.5 after standardisation
 (`urban-block-morphology-ssl`).
+
+Component maps: 16 forward passes shifted by a quarter patch give a 128 × 128 grid of 1.32 m cells, refined by
+guided filtering (He, Sun & Tang, 2013, https://doi.org/10.1109/TPAMI.2012.213) and SLIC superpixels (Achanta et
+al., 2012, https://doi.org/10.1109/TPAMI.2012.120) before reassignment to the grid. The five visual components were
+fitted once, with MiniBatch K-means, on DINOv3 patch features of 169 m windows centred on blocks sampled in the
+study areas of the earlier framework (a new sample, not its grid tiles), and are applied unchanged to every city of
+both sets (centroids: `packages/urban-block-morphology-ssl/configs/study_components.npz`). The documented sampling configuration is 80 randomly selected blocks per city; the actual sample
+membership, including whether every earlier study area contributed, and the exact windows are no longer
+recoverable. The component names are interpretive labels assigned after fitting (street and footprint enrichment,
+greenness), not validated semantic segmentation; the analysis uses the component ids. In the ten cities added in
+the thirteen-city set, Esri World Imagery was retrieved at zoom level 19.
 
 Spatial support: both image windows are squares centred on the unit centroid (moved inside
 the image extent where necessary). The embedding window (154 m) dims pixels outside the unit
@@ -48,23 +74,26 @@ does not imply that the resulting types depend equally on both sets
 Whitened PCA with d components, K-means (10 initialisations, seed 42), K from 5 to 15
 (5 to 25 for the pooled thirteen-city models, whose 13 cities hold more distinct fabrics).
 K is chosen by one rule: every type holds at least 12 blocks, K is at or above the inertia
-elbow, and among those K the best mean of the min–max normalised silhouette,
-Calinski–Harabasz and inverted Davies–Bouldin indices wins. If no K meets both
+elbow, and among those K the best mean of the min–max normalised silhouette (Rousseeuw, 1987),
+Calinski–Harabasz (Caliński & Harabasz, 1974) and inverted Davies–Bouldin (Davies & Bouldin, 1979) indices wins. If no K meets both
 conditions, the best K that keeps every type at 12 blocks is reported as a **fallback**
 (exploratory). One model in the study is a fallback: Tel Aviv-Yafo, B, three-city set
-(K = 6).
+(K = 6). If no K keeps every type at 12 blocks, the best K at or above the elbow is the fallback.
+
+Silhouette gap: the observed silhouette minus the mean silhouette of three standard-normal datasets with the same
+n, d and K, each clustered with five K-means initialisations (Tibshirani, Walther & Hastie, 2001).
 
 City models are fitted on one city; pooled models on all cities of a set, stacked in the
 set's pooling order (K-means initialisation depends on the row order).
 
 ## Dimension d: the decision rule
-The rule was fixed on 22 October 2026, before the models of the article were refitted, and
+**Predefined criteria.** The rule was fixed on 22 October 2026, before the models of the article were refitted, and
 is applied once per classification and set, on the pooled model; the city models of a set
 use the same d.
 
 - **Candidates:** d ∈ {2, 5, 8}; for B and C of the thirteen-city set {2, 5}. Each
   candidate is evaluated at the K the K rule selects.
-- **Exclusions:** E1, Cramér's V between type and "block without any measured height"
+- **Exclusions:** E1, Cramér's V (Cramér, 1946) between type and "block without any measured height"
   exceeds that of d = 2 by more than 0.10; E2, no admissible K.
 - **Improvement over d = 2, all three required:** C1, the silhouette gap above a matched
   Gaussian null exceeds that of d = 2 by at least 0.02; C2, the median pairwise ARI over
@@ -73,6 +102,8 @@ use the same d.
 - **Choice:** the smallest qualifying d; if none qualifies, d = 2.
 
 Construction years and every other external variable play no part.
+
+**Outcomes** (the rule applied to every candidate, with the criterion that excluded it; adopted d in bold):
 
 | set | classification | d | K | C1 gap Δ | C2 stability (d vs 2) | C3 K repeat (d vs 2) | E1 V (d vs 2) | qualifies |
 |---|---|---|---|---|---|---|---|---|
@@ -94,4 +125,41 @@ Every candidate with its criteria at full precision:
 ## Stability
 Partition stability: 100 refits of the whole space and K-means on 80 % subsamples (seed
 42 + i), median pairwise ARI over the blocks shared by each pair. K stability: the share of
-the subsamples in which the K rule repeats its K. Both are in `results/<set>/models.csv`.
+the subsamples in which the K rule repeats its K. Both are in `results/<set>/models.csv`. Every reported K repeatability uses 100 subsamples (for the
+thirteen-city morphometric dimensionality check, the original 20 subsamples were extended to 100).
+
+## Assessment records
+Construction year: building years before 1850 (Tel Aviv-Yafo), 1700 (Manhattan) or 1200 (Amsterdam, where 1005
+codes an unknown year) are treated as missing; a block is eligible with at least two dated buildings covering at
+least 50 % of its footprint area, and its value is the median year of its dated buildings. Land use: the native
+classes are mapped to seven classes (residential, mixed residential–commercial, commercial–office, industrial,
+public–institutional, transport–parking, open or vacant); a block's composition is the footprint-area share of
+each class. Composition R²: PERMANOVA on squared Bray–Curtis distances (Bray & Curtis, 1957); dispersion (PERMDISP; Anderson,
+2006): distance of each
+block to its type centroid in principal-coordinate space, ANOVA F with 199 permutations. Construction-year effect
+size: Kruskal–Wallis η²H = (H − k + 1)/(n − k), leaving out types with fewer than three dated blocks. Intervals:
+1,000 paired resamples of 500 m grid cells within each city (spatial block bootstrap; Lahiri, 2003), with identical
+draws for all representations.
+
+## References
+
+- Achanta, R., Shaji, A., Smith, K., Lucchi, A., Fua, P., & Süsstrunk, S. (2012). SLIC superpixels compared to
+  state-of-the-art superpixel methods. *IEEE Transactions on Pattern Analysis and Machine Intelligence, 34*(11),
+  2274–2282. https://doi.org/10.1109/TPAMI.2012.120
+- Anderson, M. J. (2006). Distance-based tests for homogeneity of multivariate dispersions. *Biometrics, 62*(1),
+  245–253. https://doi.org/10.1111/j.1541-0420.2005.00440.x
+- Bray, J. R., & Curtis, J. T. (1957). An ordination of the upland forest communities of southern Wisconsin.
+  *Ecological Monographs, 27*(4), 325–349. https://doi.org/10.2307/1942268
+- Caliński, T., & Harabasz, J. (1974). A dendrite method for cluster analysis. *Communications in Statistics, 3*(1),
+  1–27. https://doi.org/10.1080/03610927408827101
+- Cramér, H. (1946). *Mathematical methods of statistics*. Princeton University Press.
+- Davies, D. L., & Bouldin, D. W. (1979). A cluster separation measure. *IEEE Transactions on Pattern Analysis and
+  Machine Intelligence, PAMI-1*(2), 224–227. https://doi.org/10.1109/TPAMI.1979.4766909
+- He, K., Sun, J., & Tang, X. (2013). Guided image filtering. *IEEE Transactions on Pattern Analysis and Machine
+  Intelligence, 35*(6), 1397–1409. https://doi.org/10.1109/TPAMI.2012.213
+- Lahiri, S. N. (2003). *Resampling methods for dependent data*. Springer. https://doi.org/10.1007/978-1-4757-3803-2
+- Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis.
+  *Journal of Computational and Applied Mathematics, 20*, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7
+- Tibshirani, R., Walther, G., & Hastie, T. (2001). Estimating the number of clusters in a data set via the gap
+  statistic. *Journal of the Royal Statistical Society Series B: Statistical Methodology, 63*(2), 411–423.
+  https://doi.org/10.1111/1467-9868.00293

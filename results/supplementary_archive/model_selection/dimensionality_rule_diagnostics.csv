@@ -1,4 +1,4 @@
-set,track,d,K,gap_vs_d2,stability_median_ari,stability_median_ari_d2,k_repeat_share,k_repeat_share_d2,missing_height_v,missing_height_v_d2,e1_excluded,e2_excluded,c1_met,c2_met,c3_met,pre_registered,qualifies,adopted
+set,track,d,K,gap_vs_d2,stability_median_ari,stability_median_ari_d2,k_repeat_share,k_repeat_share_d2,missing_height_v,missing_height_v_d2,e1_excluded,e2_excluded,c1_met,c2_met,c3_met,predefined,qualifies,adopted
 three_cities,A,5,8,0.05322502167513019,0.8663136218457829,0.8844784322639407,0.85,0.31,0.224402760219078,0.1863474915055888,False,False,True,True,True,True,True,True
 three_cities,A,8,8,0.0620364513554253,0.9249943973297292,0.8844784322639407,0.54,0.31,0.2342407754835578,0.1863474915055888,False,False,True,True,True,True,True,False
 three_cities,B,5,10,0.0534752336406594,0.922801187427291,0.8413917233897118,1.0,0.77,0.1982795941651549,0.1330750057137902,False,False,True,True,True,True,True,True

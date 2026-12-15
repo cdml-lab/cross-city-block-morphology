@@ -1,4 +1,4 @@
-# Thirteen-city type examples (manuscript revision)
+# Thirteen-city type examples
 
 Pooled combined classification of the thirteen-city set (K = 14; `type` = computational cluster id 0–13, as in
 `assignments.csv`; `type_code` = publication code U1–U14, mapped in `results/type_numbering.csv`), computed from the
@@ -10,7 +10,7 @@ street enclosures, building patches or analytical partitions (`origin`). Block k
   `share_of_city` (share of the city's units), `normalised_mass` (the type's share of the city's units divided by
   the sum of these shares over the thirteen cities), `present` (normalised mass >= 0.5/13), `origins` (units by
   origin) and the medians of `height_m` (footprint-weighted mean building height), `gsi`, `fsi`,
-  `mean_footprint_m2`, `buildings_per_ha`, `shared_walls`, `street_edge` and `block_area_ha` (unit area). Table S4
+  `mean_footprint_m2`, `buildings_per_ha`, `shared_walls`, `street_edge` and `block_area_ha` (unit area). Table S5
   of the supplement prints the rows of the types in `examples.csv` where `present` is true.
 - `type_summary.csv` - per type (in type order): `present_cities` (number) and `cities`, `continents`,
   `city_specific` (true for a city-concentrated type: >= 50 % of the normalised mass in one city; the column keeps
@@ -32,3 +32,7 @@ street enclosures, building patches or analytical partitions (`origin`). Block k
     and the five image-component shares (median/IQR standardised, the two groups weighted equally, as in the
     combined representation).
   Earlier example selections are in the repository history.
+- `examples_figure_s4.csv` - the units shown in Supplementary Figure S4: the nine types that Figure 10 does not
+  show (U2, U3, U4, U5, U6, U8, U11, U12, U14), chosen with the same city and unit rules, in the order of the
+  figure (`role` = the ordering group; columns as `examples.csv`). A type present in fewer than four cities is shown
+  in its present cities only (U3, U6 and U8: three each), so the file has 33 rows.

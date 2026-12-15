@@ -2,7 +2,7 @@
 
 | content | source | licence |
 |---|---|---|
-| building footprints | OpenStreetMap; Overture Maps buildings (conflated, incl. Microsoft and Google footprints) where OpenStreetMap is incomplete | ODbL 1.0 (OpenStreetMap-derived); CDLA Permissive 2.0 (other Overture sources) |
+| building footprints | OpenStreetMap; Overture Maps buildings (conflated, incl. Microsoft and Google footprints) where OpenStreetMap is incomplete | ODbL 1.0 (OpenStreetMap; the Overture buildings theme, including Microsoft footprints); CC BY 4.0 (Google Open Buildings footprints within Overture) |
 | streets and all derived block geometry | © OpenStreetMap contributors | ODbL 1.0 |
 | building heights | OpenStreetMap tags; NYC roof heights (Manhattan); 3D-GloBFP (Che et al. 2024); Google Open Buildings 2.5D; storeys × 3.2 m | open-data terms of each source; CC BY 4.0 (3D-GloBFP, Open Buildings) |
 | aerial imagery of the image classification | Esri World Imagery and national or municipal orthophotos, per city | provider copyright; not redistributed |

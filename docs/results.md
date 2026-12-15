@@ -55,6 +55,14 @@ high-rise, mean footprint ≥ 700 m² or height ≥ 25 m), then by arrangement (
 height class and FSI. The numbering is a presentation convention; it changes no assignment or result.
 `python scripts/check_type_numbering.py` checks the table against `types.csv`.
 
+Names describe the median block of a type. Height (footprint-weighted mean): low-rise < 10 m, mid-rise 10–25 m,
+high-rise 25–40 m, towers ≥ 40 m. Grain (mean footprint): fine < 350 m², medium 350–700 m², coarse 700–1,000 m²,
+large-footprint ≥ 1,000 m². Coverage: compact GSI ≥ 0.40, open GSI ≤ 0.25. Size: small < 0.5 ha, superblocks
+> 2.5 ha. Perimeter blocks: street-edge share ≥ 0.65 and shared-wall ratio ≥ 0.30 (large from 1.0 ha); freestanding
+(shared-wall ratio < 0.05) and partly attached (≥ 0.30) buildings distinguish otherwise identical names. Image
+components are not used in names. The thirteen-city combined type U13 (low-rise superblocks) omits grain, because
+its city medians range from fine to large-footprint grain.
+
 ## models.csv
 One row per model.
 
@@ -70,5 +78,5 @@ One row per model.
 
 ## Extended results
 The extended results of the supplementary material (`results/supplementary_archive/`) and the
-thirteen-city type examples (`results/thirteen_cities/revision_type_examples/`) are documented
+thirteen-city type examples (`results/thirteen_cities/type_examples/`) are documented
 in the `README.md` of each folder: index, conventions and every column.
