@@ -222,12 +222,14 @@ analysis (Supplementary Section S3); the main text of the article does not repor
   variables. Manhattan and Amsterdam were not part of that sample.
 - Self-supervised framework (anonymised, 2026): 2,879 image tiles, DINO ViT-B/16, four learned components,
   396-dimensional representation, eleven clusters. Here: DINOv3 ViT-L/16 SAT-493M, five components and a revised
-  representation. The five components were fitted
-  once, with MiniBatch K-means, on DINOv3 patch features of 169 m windows centred on blocks sampled in the earlier
-  study areas (a new sample, not the earlier tiles); the documented configuration is 80 randomly selected blocks per
-  city, and the actual sample membership, including whether every earlier study area contributed, and the exact
-  windows are no longer recoverable. The component names are interpretive labels, not validated semantic
-  segmentation.
+  representation. The five components were fitted once using MiniBatch K-means on DINOv3 patch features of 169 m
+  windows centred on blocks sampled in the earlier study areas (a new sample, not the earlier tiles), with a
+  documented configuration of 80 blocks per area and a fixed random seed (42). The exact fitting sample was not
+  retained: the actual sample membership, including whether every earlier study area contributed, and the exact
+  windows are no longer recoverable. However, the original fitted centroids are released with the code
+  (`packages/urban-block-morphology-ssl/configs/study_components.npz`), enabling reproducible application of the
+  same five components across all cities in both samples. The component names are interpretive labels, not
+  validated semantic segmentation.
 
 ## Recurrence of the pooled types
 

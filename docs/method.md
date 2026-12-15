@@ -47,13 +47,16 @@ paving, roofs and open ground, weighted 1.5 after standardisation
 Component maps: 16 forward passes shifted by a quarter patch give a 128 × 128 grid of 1.32 m cells, refined by
 guided filtering (He, Sun & Tang, 2013, https://doi.org/10.1109/TPAMI.2012.213) and SLIC superpixels (Achanta et
 al., 2012, https://doi.org/10.1109/TPAMI.2012.120) before reassignment to the grid. The five visual components were
-fitted once, with MiniBatch K-means, on DINOv3 patch features of 169 m windows centred on blocks sampled in the
-study areas of the earlier framework (a new sample, not its grid tiles), and are applied unchanged to every city of
-both sets (centroids: `packages/urban-block-morphology-ssl/configs/study_components.npz`). The documented sampling configuration is 80 randomly selected blocks per city; the actual sample
+fitted once using MiniBatch K-means on DINOv3 patch features of 169 m windows centred on blocks sampled in the
+study areas of the earlier framework (a new sample, not its grid tiles), with a documented configuration of 80
+blocks per area and a fixed random seed (42). The exact fitting sample was not retained: the actual sample
 membership, including whether every earlier study area contributed, and the exact windows are no longer
-recoverable. The component names are interpretive labels assigned after fitting (street and footprint enrichment,
-greenness), not validated semantic segmentation; the analysis uses the component ids. In the ten cities added in
-the thirteen-city set, Esri World Imagery was retrieved at zoom level 19.
+recoverable. However, the original fitted centroids are released with the code
+(`packages/urban-block-morphology-ssl/configs/study_components.npz`; SHA-256 in that package's `VERSIONS.md`),
+enabling reproducible application of the same five components to every city of both sets. The component names are
+interpretive labels assigned after fitting (street and footprint enrichment, greenness), not validated semantic
+segmentation; the analysis uses the component ids. In the ten cities added in the thirteen-city set, Esri World
+Imagery was retrieved at zoom level 19.
 
 Spatial support: both image windows are squares centred on the unit centroid (moved inside
 the image extent where necessary). The embedding window (154 m) dims pixels outside the unit
